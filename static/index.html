@@ -213,16 +213,75 @@ function renderSquad() {
     </div>`).join("") : '<div class="empty">EA returned no squad data.</div>';
 }
 
+
 function renderPlayers() {
-  $("playerStats").innerHTML = members.length ? members.map(p => `
-    <tr>
-      <td><strong>${playerName(p)}</strong></td>
-      <td>${value(p,["gamesPlayed","games","appearances"])}</td>
-      <td>${value(p,["goals","goalsScored"])}</td>
-      <td>${value(p,["assists","goalAssists"])}</td>
-      <td>${value(p,["rating","proRating"])}</td>
-    </tr>`).join("") : '<tr><td colspan="5">No player statistics returned by EA.</td></tr>';
+  renderPlayers.sortKey ??= "goals";
+  renderPlayers.sortDirection ??= -1;
+
+  const columns = [
+    ["name", "Player"],
+    ["position", "Position"],
+    ["games", "Games"],
+    ["goals", "Goals"],
+    ["assists", "Assists"],
+    ["rating", "Average Rating"]
+  ];
+
+  const getStat = (p, key) => {
+    const fields = {
+      name: ["playername","playerName","name","username","gamertag","userName"],
+      position: ["favoritePosition","position","proPosition","preferredPosition"],
+      games: ["gamesPlayed","games","appearances"],
+      goals: ["goals","goalsScored"],
+      assists: ["assists","goalAssists"],
+      rating: ["ratingAve","rating","proRating"]
+    };
+    return value(p, fields[key], "—");
+  };
+
+  const sorted = [...members].sort((a,b) => {
+    const av = getStat(a, renderPlayers.sortKey);
+    const bv = getStat(b, renderPlayers.sortKey);
+
+    const an = Number(av);
+    const bn = Number(bv);
+
+    const comparison = !isNaN(an) && !isNaN(bn)
+      ? an - bn
+      : String(av).localeCompare(String(bv));
+
+    return comparison * renderPlayers.sortDirection;
+  });
+
+  $("players").querySelector("thead").innerHTML =
+    "<tr>" + columns.map(([key,label]) =>
+      `<th onclick="renderPlayers.sortBy('${key}')" style="cursor:pointer">
+        ${label} ${renderPlayers.sortKey === key ? (renderPlayers.sortDirection === 1 ? "↑" : "↓") : "↕"}
+      </th>`
+    ).join("") + "</tr>";
+
+  $("playerStats").innerHTML = sorted.length
+    ? sorted.map(p => `<tr>
+        <td><strong>${getStat(p,"name")}</strong></td>
+        <td>${getStat(p,"position")}</td>
+        <td>${getStat(p,"games")}</td>
+        <td>${getStat(p,"goals")}</td>
+        <td>${getStat(p,"assists")}</td>
+        <td>${getStat(p,"rating")}</td>
+      </tr>`).join("")
+    : '<tr><td colspan="6">No player statistics returned by EA.</td></tr>';
 }
+
+renderPlayers.sortBy = function(key) {
+  if (renderPlayers.sortKey === key) {
+    renderPlayers.sortDirection *= -1;
+  } else {
+    renderPlayers.sortKey = key;
+    renderPlayers.sortDirection = -1;
+  }
+  renderPlayers();
+};
+
 
 function renderLineup() {
   const positions = ["GK","LB","CB","CB","RB","CM","CM","CAM","LW","ST","RW"];
