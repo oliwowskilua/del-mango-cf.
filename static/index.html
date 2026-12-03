@@ -1,159 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Del Mango CF | Clubhouse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del Mango CF | Club Hub</title>
 <style>
+:root {
+  --bg:#080d0b;--panel:#111a15;--panel2:#17231b;
+  --green:#9bea54;--text:#f2f5ef;--muted:#91a094;
+  --border:#26352a;--red:#ff6969;--yellow:#f4cf67;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#10110e;color:#f5f5ed;font-family:Arial,sans-serif}
-header{padding:28px 6%;background:#191c13;border-bottom:1px solid #39412b}
-.logo{color:#c6ed62;font-weight:900;letter-spacing:3px;font-size:13px}
-h1{font-size:clamp(34px,7vw,65px);margin:12px 0 5px}
-h1 span{color:#c6ed62}
-.sub{color:#a7ad9a}
-main{max-width:1100px;margin:35px auto;padding:0 18px}
-.panel{background:#1b1e17;border:1px solid #343a2b;border-radius:14px;padding:20px;margin-bottom:20px}
-h2{font-size:19px;margin-top:0}
-input,select,button{padding:13px;border-radius:8px;border:1px solid #414936;background:#10120e;color:white;font-size:15px}
-input{width:100%;margin:8px 0}
-button{background:#c6ed62;color:#111;font-weight:bold;border:0;cursor:pointer}
-button:disabled{opacity:.5}
-.controls{display:grid;grid-template-columns:1fr auto;gap:9px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#24291d;border-radius:10px;padding:15px}
-.stat small{color:#aeb69f}
-.stat strong{display:block;font-size:25px;margin-top:8px;color:#c6ed62}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #343a2b}
-th{color:#c6ed62}
-.muted{color:#aeb69f}
-.result{padding:12px;border:1px solid #3b4430;border-radius:8px;margin:8px 0;cursor:pointer}
-.result:hover{background:#292f20}
-#error{color:#ff9c86}
-#content{display:none}
-footer{text-align:center;color:#818875;padding:30px}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}table{font-size:12px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:25px 6%;background:linear-gradient(120deg,#14251a,#0b100d);border-bottom:1px solid var(--border)}
+.brand{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font-size:34px;margin:9px 0}
+.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;border-bottom:1px solid var(--border);background:#0d140f}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:bold}
+nav button.active{background:var(--panel2);border-color:#3a573e;color:var(--green)}
+main{padding:25px 6%;max-width:1400px;margin:auto}
+.page{display:none}.page.active{display:block}
+h2{font-size:23px;margin:0 0 18px}
+h3{font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
+.stat{font-size:30px;font-weight:bold;margin:8px 0}
+.muted{color:var(--muted);font-size:12px}
+.green{color:var(--green)}
+.section{margin:25px 0}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+.score{font-size:20px;font-weight:bold;white-space:nowrap}
+.win{color:var(--green)}.loss{color:var(--red)}.draw{color:var(--yellow)}
+.pill{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted);font-size:11px}
+input,select{background:#0b120d;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%}
+button.action{background:var(--green);color:#10170d;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.playergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.player{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:15px}
+.player strong{display:block;margin-bottom:7px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
+#status{color:var(--muted);font-size:12px;margin-top:12px}
+footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px}
+@media(max-width:600px){h1{font-size:27px}main{padding:20px 4%}.result{padding:13px}.score{font-size:17px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">NORTH EUROPE · PC & PS5</div>
- <h1>DEL MANGO <span>CF</span></h1>
- <div class="sub">The official club clubhouse</div>
+  <div class="brand">NORTH EUROPE · PRO CLUBS</div>
+  <h1>DEL MANGO <span class="green">CF</span></h1>
+  <div class="sub">Official Club Dashboard · PC & PS5</div>
+  <div id="status">Connecting to EA...</div>
 </header>
+
+<nav>
+  <button class="active" data-page="overview">Overview</button>
+  <button data-page="matches">Matches</button>
+  <button data-page="squad">Squad</button>
+  <button data-page="players">Player Stats</button>
+  <button data-page="lineups">Lineups</button>
+</nav>
+
 <main>
- <section class="panel">
-  <h2>Find your EA club</h2>
-  <div class="controls">
-   <input id="clubName" value="Del Mango CF" placeholder="Enter club name">
-   <button id="searchBtn" onclick="searchClub()">SEARCH CLUB</button>
+<section class="page active" id="overview">
+  <h2>Club Overview</h2>
+  <div class="grid" id="overviewStats"></div>
+  <div class="section">
+    <h3>Recent Results</h3>
+    <div id="recentMatches"></div>
   </div>
-  <p class="muted">Search EA Clubs data to load your club dashboard.</p>
-  <div id="searchResults"></div>
-  <p id="error"></p>
- </section>
+</section>
 
- <section id="content">
-  <div class="panel">
-   <h2 id="clubTitle">Club overview</h2>
-   <div class="stats" id="stats"></div>
+<section class="page" id="matches">
+  <h2>Match Centre</h2>
+  <div class="grid" id="matchSummary"></div>
+  <div id="allMatches"></div>
+</section>
+
+<section class="page" id="squad">
+  <h2>First Team Squad</h2>
+  <div class="muted" style="margin-bottom:15px">Players registered with Del Mango CF</div>
+  <div class="playergrid" id="squadList"></div>
+</section>
+
+<section class="page" id="players">
+  <h2>Player Statistics</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Player</th><th>Games</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead>
+      <tbody id="playerStats"></tbody>
+    </table>
   </div>
-  <div class="panel">
-   <h2>Recent matches</h2>
-   <div id="matches" class="muted">No match data loaded.</div>
+</section>
+
+<section class="page" id="lineups">
+  <h2>Lineup Builder</h2>
+  <div class="card" style="margin-bottom:15px">
+    <h3>Starting XI</h3>
+    <p class="muted">Choose players from the club squad to build your lineup. Your selections are temporary and are not submitted to EA.</p>
+    <label class="muted">Formation</label><br>
+    <select id="formation">
+      <option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option>
+      <option>3-5-2</option><option>4-1-2-1-2</option>
+    </select>
+    <div id="lineupSlots" class="grid" style="margin-top:18px"></div>
+    <button class="action" onclick="clearLineup()">Clear lineup</button>
   </div>
-  <div class="panel">
-   <h2>Club members</h2>
-   <div style="overflow-x:auto">
-    <table><thead><tr><th>Player</th><th>Apps</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead>
-    <tbody id="members"></tbody></table>
-   </div>
-  </div>
- </section>
+</section>
 </main>
-<footer>DEL MANGO CF · NORTH EUROPE</footer>
+
+<footer>DEL MANGO CF · CLUB HUB · DATA PROVIDED BY EA SPORTS</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-function val(obj,keys){
- for(const key of keys){
-  if(obj && obj[key]!==undefined && obj[key]!==null) return obj[key];
- }
- return "—";
+const CLUB_ID = "2450330";
+let clubData = null;
+let members = [];
+
+const $ = id => document.getElementById(id);
+
+function value(obj, keys, fallback = "—") {
+  for (const key of keys) {
+    if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
+  }
+  return fallback;
 }
 
-async function searchClub(){
- const name=$("clubName").value.trim();
- $("error").textContent="";
- $("searchResults").innerHTML="Searching EA...";
- $("searchBtn").disabled=true;
- try{
-  const r=await fetch("/api/search?name="+encodeURIComponent(name));
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error||"Search failed");
-  const clubs=data.clubs||[];
-  if(!clubs.length){
-   $("searchResults").textContent="No clubs found.";
-   return;
+function number(obj, keys) {
+  const v = Number(value(obj, keys, 0));
+  return Number.isFinite(v) ? v : 0;
+}
+
+function playerName(p) {
+  return value(p, ["playername","playerName","name","username","gamertag","userName"], "Unknown player");
+}
+
+function getMatches() {
+  const result = [];
+  const matches = clubData?.matches || {};
+  for (const [type, list] of Object.entries(matches)) {
+    if (Array.isArray(list)) {
+      list.forEach(m => result.push({...m, _type:type}));
+    }
   }
-  $("searchResults").innerHTML="";
-  clubs.forEach(club=>{
-   const id=club.clubId;
-   const clubName=club.clubInfo?.name||club.clubName||"EA Club";
-   const item=document.createElement("div");
-   item.className="result";
-   item.textContent=clubName+" · Club ID: "+id;
-   if(id)item.onclick=()=>loadClub(id,clubName);
-   $("searchResults").appendChild(item);
+  return result.sort((a,b) => {
+    const da = new Date(a.timestamp || 0).getTime();
+    const db = new Date(b.timestamp || 0).getTime();
+    return db-da;
   });
- }catch(e){
-  $("searchResults").textContent="Could not search EA right now.";
-  $("error").textContent=e.message;
- }
- finally{$("searchBtn").disabled=false;}
 }
 
-async function loadClub(id,name){
- $("error").textContent="";
- $("content").style.display="block";
- $("clubTitle").textContent=name+" · Loading...";
- $("stats").innerHTML="Loading club statistics...";
- $("members").innerHTML="";
- $("matches").textContent="Loading matches...";
- try{
-  const r=await fetch("/api/club/"+encodeURIComponent(id));
-  const d=await r.json();
-  if(!r.ok)throw new Error(d.error||"Could not load club");
-  const overall=d.overall||{};
-  $("clubTitle").textContent=(d.info.name||name)+" · Club overview";
-  const values=[
-   ["Wins",val(overall,["wins","gamesWon"])],
-   ["Losses",val(overall,["losses","gamesLost"])],
-   ["Draws",val(overall,["ties","draws","gamesDrawn"])],
-   ["Goals",val(overall,["goals","goalsFor"])]
-  ];
-  $("stats").innerHTML=values.map(x=>'<div class="stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
-  const members=d.members||[];
-  $("members").innerHTML=members.length?members.map(p=>{
-   const n=val(p,["gamertag","playerName","name","username"]);
-   return "<tr><td>"+n+"</td><td>"+val(p,["gamesPlayed","appearances"])+"</td><td>"+val(p,["goals"])+"</td><td>"+val(p,["assists"])+"</td><td>"+val(p,["rating","averageRating"])+"</td></tr>";
-  }).join(""):'<tr><td colspan="5">No member statistics returned by EA.</td></tr>';
-  let all=[];
-  for(const [type,list] of Object.entries(d.matches||{})){
-   if(Array.isArray(list))all=all.concat(list.map(m=>({...m,_type:type})));
-  }
-  $("matches").innerHTML=all.length?all.map(m=>{
-   const score=val(m,["score","matchScore"]);
-   const date=val(m,["timestamp","date","gameDate"]);
-   const opponent=val(m,["opponentName","opponent","opponentClubName"]);
-   return '<div class="result"><b>'+opponent+'</b><br><span class="muted">Score: '+score+' · '+date+'</span></div>';
-  }).join(""):"No recent matches returned by EA.";
- }catch(e){
-  $("error").textContent=e.message;
-  $("stats").textContent="Could not load statistics.";
-  $("matches").textContent="Match data unavailable.";
- }
+function matchHTML(m) {
+  const opponent = value(m, ["opponentName","opponent","opponentClubName"], "Opponent");
+  const goals = value(m, ["goals"], "?");
+  const against = value(m, ["goalsAgainst"], "?");
+  const result = m.result || (Number(goals)>Number(against)?"win":Number(goals)<Number(against)?"loss":"draw");
+  const cls = String(result).toLowerCase();
+  const date = m.timestamp ? new Date(m.timestamp).toLocaleDateString() : "Date unavailable";
+  const type = (m._type || m.matchType || "Match").replace("Match","");
+  return `<div class="result">
+    <div><strong>${opponent}</strong><div class="muted">${type} · ${date}</div></div>
+    <div class="score ${cls}">${goals} – ${against}</div>
+    <span class="pill">${String(result).toUpperCase()}</span>
+  </div>`;
 }
+
+function renderOverview() {
+  const info = clubData.info || {};
+  const stats = clubData.overall || {};
+  const wins = number(info,["wins"]) || number(stats,["wins"]);
+  const losses = number(info,["losses"]) || number(stats,["losses"]);
+  const draws = number(info,["ties","draws"]) || number(stats,["ties","draws"]);
+  const games = number(info,["gamesPlayed"]) || number(stats,["gamesPlayed"]) || wins+losses+draws;
+  const goals = number(info,["goals"]) || number(stats,["goals"]);
+  const against = number(info,["goalsAgainst"]) || number(stats,["goalsAgainst"]);
+  const division = value(info,["currentDivision"],"—");
+  const best = value(info,["bestDivision"],"—");
+
+  const cards = [
+    ["Games Played",games],["Wins",wins],["Draws",draws],
+    ["Losses",losses],["Goals Scored",goals],["Goals Against",against],
+    ["Current Division",division],["Best Division",best]
+  ];
+  $("overviewStats").innerHTML = cards.map(([label,val]) =>
+    `<div class="card"><div class="muted">${label}</div><div class="stat">${val}</div></div>`
+  ).join("");
+
+  const recent = getMatches().slice(0,5);
+  $("recentMatches").innerHTML = recent.length ? recent.map(matchHTML).join("") :
+    '<div class="empty">No recent matches returned by EA.</div>';
+}
+
+function renderMatches() {
+  const matches = getMatches();
+  const wins = matches.filter(m=>String(m.result).toLowerCase()==="win").length;
+  $("matchSummary").innerHTML = `
+    <div class="card"><div class="muted">Matches Loaded</div><div class="stat">${matches.length}</div></div>
+    <div class="card"><div class="muted">Wins in Loaded Matches</div><div class="stat green">${wins}</div></div>`;
+  $("allMatches").innerHTML = matches.length ? matches.map(matchHTML).join("") :
+    '<div class="empty">No matches found.</div>';
+}
+
+function renderSquad() {
+  $("squadList").innerHTML = members.length ? members.map(p => `
+    <div class="player">
+      <strong>${playerName(p)}</strong>
+      <span class="muted">${value(p,["position","proPosition","preferredPosition"],"Position unavailable")}</span>
+    </div>`).join("") : '<div class="empty">EA returned no squad data.</div>';
+}
+
+function renderPlayers() {
+  $("playerStats").innerHTML = members.length ? members.map(p => `
+    <tr>
+      <td><strong>${playerName(p)}</strong></td>
+      <td>${value(p,["gamesPlayed","games","appearances"])}</td>
+      <td>${value(p,["goals","goalsScored"])}</td>
+      <td>${value(p,["assists","goalAssists"])}</td>
+      <td>${value(p,["rating","proRating"])}</td>
+    </tr>`).join("") : '<tr><td colspan="5">No player statistics returned by EA.</td></tr>';
+}
+
+function renderLineup() {
+  const positions = ["GK","LB","CB","CB","RB","CM","CM","CAM","LW","ST","RW"];
+  $("lineupSlots").innerHTML = positions.map((pos,i) => `
+    <div class="card">
+      <div class="muted">${pos}</div>
+      <select class="lineup-player" data-slot="${i}">
+        <option value="">Select player</option>
+        ${members.map(p => `<option>${playerName(p)}</option>`).join("")}
+      </select>
+    </div>`).join("");
+}
+
+function clearLineup() {
+  document.querySelectorAll(".lineup-player").forEach(s=>s.value="");
+}
+
+async function loadClub() {
+  try {
+    const response = await fetch(`/api/club/${CLUB_ID}`);
+    if (!response.ok) throw new Error("Club API returned " + response.status);
+    clubData = await response.json();
+
+    if (clubData.error) throw new Error(clubData.error);
+
+    members = Array.isArray(clubData.members) ? clubData.members : [];
+    renderOverview();
+    renderMatches();
+    renderSquad();
+    renderPlayers();
+    renderLineup();
+    $("status").textContent = "● Connected · Del Mango CF · Live EA data";
+    $("status").style.color = "var(--green)";
+  } catch (error) {
+    $("status").textContent = "Connection error: " + error.message;
+    $("status").style.color = "var(--red)";
+    $("overviewStats").innerHTML = '<div class="empty">Could not load club data. Refresh the page to try again.</div>';
+  }
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.page).classList.add("active");
+  });
+});
+
+$("formation").addEventListener("change", () => {
+  const positions = {
+    "4-3-3":["GK","LB","CB","CB","RB","CM","CM","CM","LW","ST","RW"],
+    "4-2-3-1":["GK","LB","CB","CB","RB","CDM","CDM","CAM","LW","RW","ST"],
+    "4-4-2":["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"],
+    "3-5-2":["GK","CB","CB","CB","LWB","CM","CM","CM","RWB","ST","ST"],
+    "4-1-2-1-2":["GK","LB","CB","CB","RB","CDM","CM","CM","CAM","ST","ST"]
+  };
+  const slots = positions[$("formation").value];
+  document.querySelectorAll(".lineupSlots");
+  const old = [...document.querySelectorAll(".lineup-player")].map(s=>s.value);
+  $("lineupSlots").innerHTML = slots.map((pos,i)=>`
+    <div class="card">
+      <div class="muted">${pos}</div>
+      <select class="lineup-player" data-slot="${i}">
+        <option value="">Select player</option>
+        ${members.map(p=>`<option ${old[i]===playerName(p)?"selected":""}>${playerName(p)}</option>`).join("")}
+      </select>
+    </div>`).join("");
+});
+
+loadClub();
 </script>
 </body>
 </html>
