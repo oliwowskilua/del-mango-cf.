@@ -3,11 +3,13 @@ from flask import Flask, jsonify, request, send_from_directory
 from fc_clubs_api import FC27API, FC27APIError
 import os
 import logging
-import sqlite3
 import json
 import time
 from datetime import datetime, timezone
 from threading import Lock
+
+import psycopg
+from psycopg.rows import dict_row
 
 app = Flask(__name__, static_folder="static")
 
@@ -17,8 +19,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_PLATFORM = "common-gen5"
 DEFAULT_CLUB_ID = "2450330"
 
-# On Render, set DATABASE_PATH=/var/data/del_mango.db
-DATABASE_PATH = os.environ.get("DATABASE_PATH", "del_mango.db")
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
 api = FC27API(
     platform=DEFAULT_PLATFORM,
@@ -32,36 +33,49 @@ CACHE_SECONDS = 45
 club_cache = {}
 club_cache_lock = Lock()
 
-# Database setup
-def get_db():
-    folder = os.path.dirname(os.path.abspath(DATABASE_PATH))
-    os.makedirs(folder, exist_ok=True)
 
-    connection = sqlite3.connect(DATABASE_PATH, timeout=20)
-    connection.row_factory = sqlite3.Row
-    return connection
+# ----------------------------------------
+# NEON POSTGRESQL DATABASE
+# ----------------------------------------
+
+def get_db():
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL environment variable is missing.")
+
+    return psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row,
+        connect_timeout=15
+    )
 
 
 def initialise_database():
     with get_db() as db:
         db.execute("""
             CREATE TABLE IF NOT EXISTS contracts (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                player_name TEXT,
-                contract_data TEXT NOT NULL,
-                submitted_at TEXT NOT NULL
+                id BIGSERIAL PRIMARY KEY,
+                player_name TEXT NOT NULL,
+                contract_data JSONB NOT NULL,
+                submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             )
         """)
-        db.commit()
 
 
 initialise_database()
 
 
+# ----------------------------------------
+# MAIN WEBSITE
+# ----------------------------------------
+
 @app.get("/")
 def index():
     return send_from_directory("static", "index.html")
 
+
+# ----------------------------------------
+# EA CLUB SEARCH
+# ----------------------------------------
 
 @app.get("/api/search")
 def search_club():
@@ -96,6 +110,10 @@ def search_club():
             "detail": str(exc)
         }), 500
 
+
+# ----------------------------------------
+# EA CLUB DATA
+# ----------------------------------------
 
 @app.get("/api/club/<club_id>")
 def club_data(club_id):
@@ -250,7 +268,7 @@ def club_data(club_id):
 
 
 # ----------------------------------------
-# SHARED CONTRACTS
+# SHARED CONTRACTS - NEON DATABASE
 # ----------------------------------------
 
 @app.get("/api/contracts")
@@ -266,16 +284,22 @@ def get_contracts():
         contracts = []
 
         for row in rows:
-            try:
-                contract_data = json.loads(row["contract_data"])
-            except (TypeError, json.JSONDecodeError):
+            contract_data = row["contract_data"]
+
+            if isinstance(contract_data, str):
+                try:
+                    contract_data = json.loads(contract_data)
+                except (TypeError, json.JSONDecodeError):
+                    contract_data = {}
+
+            if not isinstance(contract_data, dict):
                 contract_data = {}
 
             contracts.append({
                 **contract_data,
                 "id": row["id"],
                 "playerName": row["player_name"],
-                "submittedAt": row["submitted_at"]
+                "submittedAt": row["submitted_at"].isoformat()
             })
 
         return jsonify({"contracts": contracts})
@@ -297,7 +321,6 @@ def submit_contract():
             "error": "Please submit valid contract information."
         }), 400
 
-    # Accept several possible name field formats.
     player_name = (
         data.get("playerName")
         or data.get("player_name")
@@ -308,39 +331,33 @@ def submit_contract():
 
     player_name = str(player_name).strip()
 
-    if not player_name:
+    if not player_name or len(player_name) > 40:
         return jsonify({
-            "error": "A player name is required."
+            "error": "Enter a player name between 1 and 40 characters."
         }), 400
-
-    submitted_at = datetime.now(timezone.utc).isoformat()
 
     try:
         with get_db() as db:
-            cursor = db.execute("""
+            row = db.execute("""
                 INSERT INTO contracts (
                     player_name,
-                    contract_data,
-                    submitted_at
+                    contract_data
                 )
-                VALUES (?, ?, ?)
+                VALUES (%s, %s::jsonb)
+                RETURNING id, submitted_at
             """, (
                 player_name,
-                json.dumps(data),
-                submitted_at
-            ))
-
-            contract_id = cursor.lastrowid
-            db.commit()
+                json.dumps(data)
+            )).fetchone()
 
         return jsonify({
             "success": True,
             "message": "Contract submitted successfully.",
             "contract": {
                 **data,
-                "id": contract_id,
+                "id": row["id"],
                 "playerName": player_name,
-                "submittedAt": submitted_at
+                "submittedAt": row["submitted_at"].isoformat()
             }
         }), 201
 
@@ -351,6 +368,10 @@ def submit_contract():
             "detail": str(exc)
         }), 500
 
+
+# ----------------------------------------
+# HEALTH CHECK
+# ----------------------------------------
 
 @app.get("/health")
 def health():
