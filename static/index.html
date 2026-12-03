@@ -4,69 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Del Mango CF | Club Hub</title>
+<title>Del Mango CF | Official Club Hub</title>
 
 <style>
 :root{
-  --bg:#080d0b;--panel:#111a15;--panel2:#17231b;
-  --green:#9bea54;--text:#f2f5ef;--muted:#91a094;
-  --border:#26352a;--red:#ff6969;--yellow:#f4cf67;
+  --bg:#090a09;
+  --panel:#151512;
+  --panel2:#201d16;
+  --orange:#ffb84d;
+  --gold:#c99545;
+  --text:#f5f2eb;
+  --muted:#aaa397;
+  --border:#393125;
+  --red:#ff6969;
+  --green:#9bea54;
+  --yellow:#f4cf67;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:25px 6%;background:linear-gradient(120deg,#14251a,#0b100d);border-bottom:1px solid var(--border)}
-.brand{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:3px}
+header{
+  padding:24px 6%;
+  background:linear-gradient(120deg,#241b0e,#0c0c0a);
+  border-bottom:1px solid var(--border)
+}
+.header-inner{display:flex;align-items:center;gap:20px}
+.logo{
+  width:90px;height:90px;object-fit:contain;
+  filter:drop-shadow(0 0 12px rgba(255,184,77,.15))
+}
+.brand{color:var(--orange);font-size:12px;font-weight:bold;letter-spacing:3px}
 h1{font-size:34px;margin:9px 0}
 .sub{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;border-bottom:1px solid var(--border);background:#0d140f}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:bold}
-nav button.active{background:var(--panel2);border-color:#3a573e;color:var(--green)}
+#status{color:var(--muted);font-size:12px;margin-top:12px}
+nav{
+  display:flex;gap:8px;padding:14px 6%;overflow-x:auto;
+  border-bottom:1px solid var(--border);background:#100f0c
+}
+nav button{
+  background:transparent;color:var(--muted);border:1px solid transparent;
+  padding:12px 16px;border-radius:8px;cursor:pointer;
+  white-space:nowrap;font-weight:bold
+}
+nav button.active{background:var(--panel2);border-color:var(--gold);color:var(--orange)}
 main{padding:25px 6%;max-width:1400px;margin:auto}
 .page{display:none}.page.active{display:block}
 h2{font-size:23px;margin:0 0 18px}
 h3{font-size:15px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
-.stat{font-size:30px;font-weight:bold;margin:8px 0}
+.stat{font-size:30px;font-weight:bold;margin:8px 0;color:var(--orange)}
 .muted{color:var(--muted);font-size:12px}
-.green{color:var(--green)}
+.green{color:var(--orange)}
 .section{margin:25px 0}
 .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:500px}
 th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--muted);font-size:11px;text-transform:uppercase}
 tr:last-child td{border-bottom:0}
-.result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+.result{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:17px;background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:10px
+}
 .score{font-size:20px;font-weight:bold;white-space:nowrap}
-.result.match-clickable{cursor:pointer;transition:border-color .15s,transform .15s}
-.result.match-clickable:hover{border-color:var(--green);transform:translateY(-1px)}
-.result.match-clickable:focus{outline:2px solid var(--green);outline-offset:2px}
+.result.match-clickable{cursor:pointer;transition:.15s}
+.result.match-clickable:hover{border-color:var(--orange);transform:translateY(-1px)}
+.result.match-clickable:focus{outline:2px solid var(--orange);outline-offset:2px}
 .match-detail-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .match-score-large{font-size:34px;font-weight:bold;margin:10px 0}
 .event-list{display:flex;flex-direction:column;gap:10px}
 .event-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:var(--panel2);border-radius:9px}
-.event-minute{color:var(--green);font-weight:bold;min-width:42px}
+.event-minute{color:var(--orange);font-weight:bold;min-width:42px}
 .event-player{font-weight:bold}
 .event-assist{color:var(--muted);font-size:12px;margin-top:3px}
 .detail-note{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px}
 .contribution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .contribution-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:17px}
-.contribution-card h3{color:var(--green);margin-bottom:13px}
+.contribution-card h3{color:var(--orange);margin-bottom:13px}
 .contribution-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
 .contribution-row:last-child{border-bottom:0}
-.contribution-count{color:var(--green);font-weight:bold;white-space:nowrap}
+.contribution-count{color:var(--orange);font-weight:bold;white-space:nowrap}
 .win{color:var(--green)}.loss{color:var(--red)}.draw{color:var(--yellow)}
 .pill{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted);font-size:11px}
-input,select,textarea{background:#0b120d;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%;font:inherit}
+input,select,textarea{background:#0b0b09;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%;font:inherit}
 input,select{width:100%}
-button.action{background:var(--green);color:#10170d;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button.action{background:var(--orange);color:#171108;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .playergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .player{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:15px}
 .player strong{display:block;margin-bottom:7px}
 .empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
-#status{color:var(--muted);font-size:12px;margin-top:12px}
 footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
@@ -75,13 +103,34 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .contract-entry strong{display:block;margin-bottom:5px}
 .small-note{font-size:11px;color:var(--muted);line-height:1.5}
 
+/* Homepage */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#282014,#17130d 65%,#0d0d0b);
+  border:1px solid var(--gold);border-radius:16px;
+  padding:30px;margin-bottom:25px;
+  display:flex;align-items:center;justify-content:space-between;gap:25px
+}
+.hero-content{max-width:650px}
+.hero-tag{color:var(--orange);font-size:11px;font-weight:bold;letter-spacing:3px}
+.hero h2{font-size:clamp(28px,5vw,45px);margin:12px 0}
+.hero p{color:#c6bca9;line-height:1.7;font-size:14px}
+.hero-logo{width:170px;height:170px;object-fit:contain;flex-shrink:0}
+.hero-line{height:3px;width:65px;background:var(--orange);margin:15px 0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.info-card{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:10px}
+.info-card strong{display:block;color:var(--orange);font-size:13px;margin-bottom:8px}
+.info-card span{font-size:13px;color:var(--muted);line-height:1.5}
+.home-heading{display:flex;align-items:center;gap:12px;margin:28px 0 14px}
+.home-heading:after{content:"";height:1px;background:var(--border);flex:1}
+
 /* Tactics pitch */
 .pitch-wrap{background:#101a13;border:1px solid var(--border);border-radius:12px;padding:14px}
 .pitch{
   position:relative;width:100%;max-width:760px;margin:auto;
   aspect-ratio:1.35/1;background:#245b35;border:3px solid #d5e4d1;
   overflow:hidden;border-radius:5px;touch-action:none;
-  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%)
 }
 .pitch-line{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
 .pitch-half{left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.7)}
@@ -92,10 +141,10 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .pitch-small-bottom{width:28%;height:7%;left:36%;bottom:0;border-bottom:0}
 .tactic-player{
   position:absolute;width:37px;height:37px;border-radius:50%;
-  background:var(--green);color:#10200c;border:2px solid white;
+  background:var(--orange);color:#171108;border:2px solid white;
   display:flex;align-items:center;justify-content:center;
   font-weight:bold;font-size:13px;cursor:grab;z-index:3;
-  transform:translate(-50%,-50%);user-select:none;touch-action:none;
+  transform:translate(-50%,-50%);user-select:none;touch-action:none
 }
 .tactic-player:active{cursor:grabbing;z-index:5;transform:translate(-50%,-50%) scale(1.12)}
 .tactic-help{font-size:12px;color:var(--muted);margin:12px 0 0}
@@ -105,16 +154,16 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 /* Corner diagrams */
 .corner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .corner-tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);padding:9px 13px;border-radius:7px;cursor:pointer}
-.corner-tabs button.active{color:var(--green);border-color:var(--green)}
+.corner-tabs button.active{color:var(--orange);border-color:var(--orange)}
 .corner-diagram{position:relative;max-width:550px;width:100%;aspect-ratio:1.5/1;background:#245b35;border:2px solid #d5e4d1;border-radius:5px;margin:10px auto;overflow:hidden}
 .corner-box{position:absolute;left:25%;top:0;width:50%;height:43%;border:2px solid rgba(255,255,255,.75);border-top:0}
 .corner-goal{position:absolute;left:40%;top:0;width:20%;height:7%;border:2px solid white;border-top:0}
-.corner-dot{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--green);color:#10200c;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;transform:translate(-50%,-50%)}
+.corner-dot{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#171108;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;transform:translate(-50%,-50%)}
 .corner-ball{background:white;color:#111}
 .corner-explain{max-width:650px;margin:15px auto;color:var(--muted);font-size:13px;line-height:1.7}
 .setpiece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .setpiece{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px}
-.setpiece strong{display:block;margin-bottom:7px;color:var(--green)}
+.setpiece strong{display:block;margin-bottom:7px;color:var(--orange)}
 @media(max-width:600px){
   h1{font-size:27px}
   main{padding:20px 4%}
@@ -122,15 +171,23 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   .score{font-size:17px}
   .tactic-player{width:31px;height:31px}
   .contract-entry{align-items:flex-start;flex-direction:column}
+  .hero{padding:22px}
+  .hero-logo{width:95px;height:95px}
+  .logo{width:65px;height:65px}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="brand">NORTH EUROPE · PRO CLUBS</div>
-  <h1>DEL MANGO <span class="green">CF</span></h1>
-  <div class="sub">Official Club Dashboard · PC & PS5</div>
+  <div class="header-inner">
+    <img class="logo" src="/static/del-mango-logo.png" alt="Del Mango CF crest">
+    <div>
+      <div class="brand">NORTH EUROPE · PRO CLUBS</div>
+      <h1>DEL MANGO <span class="green">CF</span></h1>
+      <div class="sub">Official Club Dashboard · PC & PS5</div>
+    </div>
+  </div>
   <div id="status">Connecting to EA...</div>
 </header>
 
@@ -147,10 +204,36 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 <main>
 
 <section class="page active" id="overview">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">EST. 2026 · NORTH EUROPE</div>
+      <h2>WELCOME TO <span class="green">DEL MANGO CF</span></h2>
+      <div class="hero-line"></div>
+      <p>
+        A competitive Pro Clubs team built around teamwork, ambition and winning.
+        Follow our results, track player performances and keep up with everything
+        happening inside the club.
+      </p>
+      <span class="pill">COMPETITIVE PRO CLUBS</span>
+    </div>
+    <img class="hero-logo" src="/static/del-mango-logo.png" alt="Del Mango CF crest">
+  </div>
+
   <h2>Club Overview</h2>
   <div class="grid" id="overviewStats"></div>
+
+  <div class="home-heading"><h3>THE CLUB</h3></div>
+  <div class="info-grid">
+    <div class="info-card"><strong>CLUB</strong><span>Del Mango CF</span></div>
+    <div class="info-card"><strong>COMPETITION</strong><span>Competitive Pro Clubs</span></div>
+    <div class="info-card"><strong>REGION</strong><span>North Europe</span></div>
+    <div class="info-card"><strong>PLATFORMS</strong><span>PC & PlayStation 5</span></div>
+    <div class="info-card"><strong>CLUB ID</strong><span>2450330</span></div>
+    <div class="info-card"><strong>ESTABLISHED</strong><span>2026</span></div>
+  </div>
+
   <div class="section">
-    <h3>Recent Results</h3>
+    <div class="home-heading"><h3>RECENT RESULTS</h3></div>
     <div id="recentMatches"></div>
   </div>
 </section>
@@ -176,9 +259,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <h2>Player Statistics</h2>
   <div class="tablewrap">
     <table>
-      <thead>
-        <tr><th>Player</th><th>Games</th><th>Goals</th><th>Assists</th><th>Rating</th></tr>
-      </thead>
+      <thead><tr><th>Player</th><th>Games</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead>
       <tbody id="playerStats"></tbody>
     </table>
   </div>
@@ -212,7 +293,6 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
       </div>
       <span class="pill">11 players</span>
     </div>
-
     <div class="pitch-wrap">
       <div class="pitch" id="tacticsPitch">
         <div class="pitch-line pitch-half"></div>
@@ -223,9 +303,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
         <div class="pitch-line pitch-small-bottom"></div>
       </div>
       <div class="tactic-help">Numbers only — no player names. Drag a circle to change its position. Your setup is saved in this browser.</div>
-      <div class="tactic-controls">
-        <button class="action" id="resetTactics" type="button">Reset 3-5-2</button>
-      </div>
+      <div class="tactic-controls"><button class="action" id="resetTactics" type="button">Reset 3-5-2</button></div>
       <div class="tactic-legend">
         <span>1 = Goalkeeper</span><span>2–4 = Defenders</span>
         <span>5–9 = Midfielders</span><span>10–11 = Strikers</span>
@@ -259,7 +337,6 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <div class="card">
     <h3>Commit to Del Mango CF</h3>
     <p class="muted">Enter your name and how many games you are committing to play.</p>
-
     <form id="contractForm">
       <div class="form-grid">
         <div class="field">
@@ -273,15 +350,12 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
       </div>
       <button class="action" type="submit" style="margin-top:16px">Submit Contract</button>
     </form>
-
     <div id="contractMessage" class="contract-status" style="display:none"></div>
   </div>
-
   <div class="section">
     <h3>Contract Submitted on This Device</h3>
     <div id="contractList"></div>
   </div>
-
   <p class="small-note">
     One submission is allowed per browser profile. This is stored on the device using browser storage.
     It is not a shared club-wide database: other devices will have their own separate submissions.
@@ -291,7 +365,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 
 </main>
 
-<footer>DEL MANGO CF · CLUB HUB · DATA PROVIDED BY EA SPORTS</footer>
+<footer>DEL MANGO CF · OFFICIAL CLUB HUB · DATA PROVIDED BY EA SPORTS</footer>
 
 <script>
 const CLUB_ID = "2450330";
@@ -300,115 +374,88 @@ let members = [];
 
 const $ = id => document.getElementById(id);
 
-function value(obj, keys, fallback = "—") {
-  for (const key of keys) {
-    if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") {
-      return obj[key];
-    }
+function value(obj,keys,fallback="—"){
+  for(const key of keys){
+    if(obj && obj[key]!==undefined && obj[key]!==null && obj[key]!=="") return obj[key];
   }
   return fallback;
 }
 
-function number(obj, keys) {
-  const v = Number(value(obj, keys, 0));
-  return Number.isFinite(v) ? v : 0;
+function number(obj,keys){
+  const v=Number(value(obj,keys,0));
+  return Number.isFinite(v)?v:0;
 }
 
-function playerName(p) {
-  return value(p, [
-    "playername","playerName","name","username","gamertag","userName"
-  ], "Unknown player");
+function playerName(p){
+  return value(p,["playername","playerName","name","username","gamertag","userName"],"Unknown player");
 }
 
-function escapeHTML(input) {
-  return String(input ?? "").replace(/[&<>"']/g, ch => ({
+function escapeHTML(input){
+  return String(input??"").replace(/[&<>"']/g,ch=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
 
-function getMatches() {
-  const result = [];
-  const matches = clubData?.matches || {};
-
-  for (const [type, list] of Object.entries(matches)) {
-    if (Array.isArray(list)) {
-      list.forEach(m => result.push({...m, _type:type}));
-    }
+function getMatches(){
+  const result=[];
+  const matches=clubData?.matches||{};
+  for(const [type,list] of Object.entries(matches)){
+    if(Array.isArray(list)) list.forEach(m=>result.push({...m,_type:type}));
   }
-
-  return result.sort((a,b) => {
-    const da = new Date(a.timestamp || 0).getTime();
-    const db = new Date(b.timestamp || 0).getTime();
-    return db-da;
-  });
+  return result.sort((a,b)=>new Date(b.timestamp||0)-new Date(a.timestamp||0));
 }
 
-function matchDate(m) {
-  if (!m.timestamp) return "Date unavailable";
-  const parsed = new Date(m.timestamp);
-  return Number.isNaN(parsed.getTime()) ? "Date unavailable" : parsed.toLocaleString();
+function matchDate(m){
+  if(!m.timestamp)return "Date unavailable";
+  const parsed=new Date(m.timestamp);
+  return Number.isNaN(parsed.getTime())?"Date unavailable":parsed.toLocaleString();
 }
 
-function getMatchPlayerStats(match) {
-  const allMatchPlayers = clubData?.matchPlayers || {};
-  const playersForType = allMatchPlayers[match._type] || [];
-  if (!Array.isArray(playersForType)) return [];
-
-  const matchId = String(match.matchId ?? match.matchID ?? match.id ?? "");
-  if (!matchId) return [];
-
-  return playersForType.filter(player => {
-    const playerMatchId = String(player.matchId ?? player.matchID ?? player.match_id ?? "");
-    return playerMatchId === matchId;
-  });
+function getMatchPlayerStats(match){
+  const all=clubData?.matchPlayers||{};
+  const players=all[match._type]||[];
+  if(!Array.isArray(players))return [];
+  const id=String(match.matchId??match.matchID??match.id??"");
+  if(!id)return [];
+  return players.filter(p=>String(p.matchId??p.matchID??p.match_id??"")===id);
 }
 
-function getMatchContributions(match) {
-  const records = getMatchPlayerStats(match);
-  const goals = [];
-  const assists = [];
-
-  records.forEach(player => {
-    const name = playerName(player);
-    const goalCount = Number(player.goals ?? player.goalsScored ?? 0);
-    const assistCount = Number(player.assists ?? player.goalAssists ?? 0);
-
-    if (Number.isFinite(goalCount) && goalCount > 0) goals.push({name,count:goalCount});
-    if (Number.isFinite(assistCount) && assistCount > 0) assists.push({name,count:assistCount});
+function getMatchContributions(match){
+  const records=getMatchPlayerStats(match);
+  const goals=[],assists=[];
+  records.forEach(p=>{
+    const name=playerName(p);
+    const g=Number(p.goals??p.goalsScored??0);
+    const a=Number(p.assists??p.goalAssists??0);
+    if(g>0)goals.push({name,count:g});
+    if(a>0)assists.push({name,count:a});
   });
-
-  goals.sort((a,b) => b.count-a.count);
-  assists.sort((a,b) => b.count-a.count);
+  goals.sort((a,b)=>b.count-a.count);
+  assists.sort((a,b)=>b.count-a.count);
   return {goals,assists,recordsFound:records.length};
 }
 
-function contributionRows(items, emptyText) {
-  if (!items.length) return `<div class="muted">${emptyText}</div>`;
-  return items.map(item => `
+function contributionRows(items,emptyText){
+  if(!items.length)return `<div class="muted">${emptyText}</div>`;
+  return items.map(item=>`
     <div class="contribution-row">
       <strong>${escapeHTML(item.name)}</strong>
       <span class="contribution-count">× ${item.count}</span>
     </div>`).join("");
 }
 
-function matchHTML(m, index) {
-  const opponent = value(m,["opponentName","opponent","opponentClubName"],"Opponent");
-  const goals = value(m,["goals"],"?");
-  const against = value(m,["goalsAgainst"],"?");
-  const result = m.result || (
-    Number(goals)>Number(against) ? "win" :
-    Number(goals)<Number(against) ? "loss" : "draw"
-  );
-  const cls = String(result).toLowerCase();
-  const date = m.timestamp ? new Date(m.timestamp).toLocaleDateString() : "Date unavailable";
-  const type = (m._type || m.matchType || "Match").replace("Match","");
-
+function matchHTML(m,index){
+  const opponent=value(m,["opponentName","opponent","opponentClubName"],"Opponent");
+  const goals=value(m,["goals"],"?");
+  const against=value(m,["goalsAgainst"],"?");
+  const result=m.result||(Number(goals)>Number(against)?"win":Number(goals)<Number(against)?"loss":"draw");
+  const cls=String(result).toLowerCase();
+  const date=m.timestamp?new Date(m.timestamp).toLocaleDateString():"Date unavailable";
+  const type=(m._type||m.matchType||"Match").replace("Match","");
   return `
-    <div class="result match-clickable" data-match-index="${index}"
-         role="button" tabindex="0"
-         aria-label="View match against ${escapeHTML(opponent)}">
-      <div>
-        <strong>${escapeHTML(opponent)}</strong>
+    <div class="result match-clickable" data-match-index="${index}" role="button" tabindex="0"
+      aria-label="View match against ${escapeHTML(opponent)}">
+      <div><strong>${escapeHTML(opponent)}</strong>
         <div class="muted">${escapeHTML(type)} · ${escapeHTML(date)} · View details →</div>
       </div>
       <div class="score ${escapeHTML(cls)}">${escapeHTML(goals)} – ${escapeHTML(against)}</div>
@@ -416,53 +463,48 @@ function matchHTML(m, index) {
     </div>`;
 }
 
-function showPage(pageId, navPage = null) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+function showPage(pageId,navPage=null){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   $(pageId).classList.add("active");
-
-  document.querySelectorAll("nav button").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === (navPage || pageId));
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===(navPage||pageId));
   });
 }
 
-function getMatchEvents(m) {
-  const possible = [m.goalScorers,m.goalscorers,m.scorers,m.goalEvents,m.events,m.matchEvents,m.goals];
-
-  for (const candidate of possible) {
-    if (Array.isArray(candidate)) return candidate;
-    if (candidate && typeof candidate === "object") {
-      const nested = candidate.events || candidate.goals || candidate.scorers;
-      if (Array.isArray(nested)) return nested;
+function getMatchEvents(m){
+  const possible=[m.goalScorers,m.goalscorers,m.scorers,m.goalEvents,m.events,m.matchEvents,m.goals];
+  for(const candidate of possible){
+    if(Array.isArray(candidate))return candidate;
+    if(candidate&&typeof candidate==="object"){
+      const nested=candidate.events||candidate.goals||candidate.scorers;
+      if(Array.isArray(nested))return nested;
     }
   }
   return [];
 }
 
-function eventMinute(event) {
-  const minute = value(event,["minute","matchMinute","time","goalMinute","eventTime"],"");
-  if (minute === "") return "—";
-  return String(minute).match(/['′]/) ? String(minute) : `${minute}'`;
+function eventMinute(event){
+  const minute=value(event,["minute","matchMinute","time","goalMinute","eventTime"],"");
+  if(minute==="")return "—";
+  return String(minute).match(/['′]/)?String(minute):`${minute}'`;
 }
 
-function renderMatchDetail(index) {
-  const match = getMatches()[index];
-  if (!match) return;
+function renderMatchDetail(index){
+  const match=getMatches()[index];
+  if(!match)return;
+  const opponent=escapeHTML(value(match,["opponentName","opponent","opponentClubName"],"Opponent"));
+  const goals=escapeHTML(value(match,["goals"],"?"));
+  const against=escapeHTML(value(match,["goalsAgainst"],"?"));
+  const result=String(match.result||"Match").toUpperCase();
+  const type=escapeHTML((match._type||match.matchType||"Match").replace("Match",""));
+  const date=escapeHTML(matchDate(match));
+  const contributions=getMatchContributions(match);
+  const events=getMatchEvents(match);
 
-  const opponent = escapeHTML(value(match,["opponentName","opponent","opponentClubName"],"Opponent"));
-  const goals = escapeHTML(value(match,["goals"],"?"));
-  const against = escapeHTML(value(match,["goalsAgainst"],"?"));
-  const result = String(match.result || "Match").toUpperCase();
-  const type = escapeHTML((match._type || match.matchType || "Match").replace("Match",""));
-  const date = escapeHTML(matchDate(match));
-  const contributions = getMatchContributions(match);
-  const events = getMatchEvents(match);
-
-  const eventRows = events.map(event => {
-    const scorer = escapeHTML(value(event,["playerName","playername","name","username","gamertag","scorer"],"Unknown scorer"));
-    const assist = value(event,["assistName","assisterName","assistPlayerName","assist","assister"],"");
-    const assistText = assist && typeof assist === "string"
-      ? `<div class="event-assist">Assist: ${escapeHTML(assist)}</div>` : "";
-
+  const eventRows=events.map(event=>{
+    const scorer=escapeHTML(value(event,["playerName","playername","name","username","gamertag","scorer"],"Unknown scorer"));
+    const assist=value(event,["assistName","assisterName","assistPlayerName","assist","assister"],"");
+    const assistText=assist&&typeof assist==="string"?`<div class="event-assist">Assist: ${escapeHTML(assist)}</div>`:"";
     return `<div class="event-row">
       <span class="event-minute">${escapeHTML(eventMinute(event))}</span>
       <div style="flex:1"><div class="event-player">${scorer}</div>${assistText}</div>
@@ -470,23 +512,17 @@ function renderMatchDetail(index) {
     </div>`;
   }).join("");
 
-  const contributionHTML = `
+  const contributionHTML=`
     <div class="contribution-grid">
-      <div class="contribution-card">
-        <h3>Goalscorers</h3>
-        ${contributionRows(contributions.goals,"No goalscorer statistics returned for this match.")}
-      </div>
-      <div class="contribution-card">
-        <h3>Assists</h3>
-        ${contributionRows(contributions.assists,"No assist statistics returned for this match.")}
-      </div>
+      <div class="contribution-card"><h3>Goalscorers</h3>${contributionRows(contributions.goals,"No goalscorer statistics returned for this match.")}</div>
+      <div class="contribution-card"><h3>Assists</h3>${contributionRows(contributions.assists,"No assist statistics returned for this match.")}</div>
     </div>`;
 
-  const statsNote = contributions.recordsFound
+  const statsNote=contributions.recordsFound
     ? `<div class="detail-note" style="margin-top:13px">Player contributions are matched to this specific match using its EA match ID. EA has not supplied individual scoring minutes in these records.</div>`
     : `<div class="detail-note" style="margin-top:13px">No player statistics could be matched to this match yet. The final score is available, but EA has not returned matching player records.</div>`;
 
-  $("matchDetailContent").innerHTML = `
+  $("matchDetailContent").innerHTML=`
     <div class="card">
       <div class="match-detail-head">
         <div><div class="muted">${type} · ${date}</div><h2 style="margin:8px 0 0">Del Mango CF vs ${opponent}</h2></div>
@@ -495,21 +531,19 @@ function renderMatchDetail(index) {
       <div class="match-score-large">${goals} – ${against}</div>
       <div class="muted">Final score</div>
     </div>
-    <div class="section">
-      <h3>Goals & assists</h3>
-      ${eventRows ? `<div class="event-list">${eventRows}</div>` : contributionHTML}
+    <div class="section"><h3>Goals & assists</h3>
+      ${eventRows?`<div class="event-list">${eventRows}</div>`:contributionHTML}
       ${statsNote}
     </div>`;
-
   showPage("matchDetail","matches");
 }
 
-function bindMatchClicks(containerId) {
-  const container = $(containerId);
-  container.querySelectorAll("[data-match-index]").forEach(card => {
-    card.addEventListener("click",() => renderMatchDetail(Number(card.dataset.matchIndex)));
-    card.addEventListener("keydown",event => {
-      if (event.key === "Enter" || event.key === " ") {
+function bindMatchClicks(containerId){
+  const container=$(containerId);
+  container.querySelectorAll("[data-match-index]").forEach(card=>{
+    card.addEventListener("click",()=>renderMatchDetail(Number(card.dataset.matchIndex)));
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){
         event.preventDefault();
         renderMatchDetail(Number(card.dataset.matchIndex));
       }
@@ -517,71 +551,64 @@ function bindMatchClicks(containerId) {
   });
 }
 
-function renderOverview() {
-  const info = clubData.info || {};
-  const stats = clubData.overall || {};
+function renderOverview(){
+  const info=clubData.info||{};
+  const stats=clubData.overall||{};
+  const wins=number(info,["wins"])||number(stats,["wins"]);
+  const losses=number(info,["losses"])||number(stats,["losses"]);
+  const draws=number(info,["ties","draws"])||number(stats,["ties","draws"]);
+  const games=number(info,["gamesPlayed"])||number(stats,["gamesPlayed"])||wins+losses+draws;
+  const goals=number(info,["goals"])||number(stats,["goals"]);
+  const against=number(info,["goalsAgainst"])||number(stats,["goalsAgainst"]);
+  const division=value(info,["currentDivision"],"—");
+  const best=value(info,["bestDivision"],"—");
 
-  const wins = number(info,["wins"]) || number(stats,["wins"]);
-  const losses = number(info,["losses"]) || number(stats,["losses"]);
-  const draws = number(info,["ties","draws"]) || number(stats,["ties","draws"]);
-  const games = number(info,["gamesPlayed"]) || number(stats,["gamesPlayed"]) || wins+losses+draws;
-  const goals = number(info,["goals"]) || number(stats,["goals"]);
-  const against = number(info,["goalsAgainst"]) || number(stats,["goalsAgainst"]);
-  const division = value(info,["currentDivision"],"—");
-  const best = value(info,["bestDivision"],"—");
-
-  const cards = [
+  const cards=[
     ["Games Played",games],["Wins",wins],["Draws",draws],["Losses",losses],
     ["Goals Scored",goals],["Goals Against",against],
     ["Current Division",division],["Best Division",best]
   ];
 
-  $("overviewStats").innerHTML = cards.map(([label,val]) =>
+  $("overviewStats").innerHTML=cards.map(([label,val])=>
     `<div class="card"><div class="muted">${label}</div><div class="stat">${escapeHTML(val)}</div></div>`
   ).join("");
 
-  const all = getMatches();
-  const recent = all.slice(0,5);
-  $("recentMatches").innerHTML = recent.length
-    ? recent.map(m => matchHTML(m,all.indexOf(m))).join("")
-    : '<div class="empty">No recent matches returned by EA.</div>';
-
+  const all=getMatches();
+  const recent=all.slice(0,5);
+  $("recentMatches").innerHTML=recent.length
+    ?recent.map(m=>matchHTML(m,all.indexOf(m))).join("")
+    :'<div class="empty">No recent matches returned by EA.</div>';
   bindMatchClicks("recentMatches");
 }
 
-function renderMatches() {
-  const matches = getMatches();
-  const wins = matches.filter(m => String(m.result).toLowerCase()==="win").length;
-
-  $("matchSummary").innerHTML = `
+function renderMatches(){
+  const matches=getMatches();
+  const wins=matches.filter(m=>String(m.result).toLowerCase()==="win").length;
+  $("matchSummary").innerHTML=`
     <div class="card"><div class="muted">Matches Loaded</div><div class="stat">${matches.length}</div></div>
-    <div class="card"><div class="muted">Wins in Loaded Matches</div><div class="stat green">${wins}</div></div>`;
-
-  $("allMatches").innerHTML = matches.length
-    ? matches.map((m,i)=>matchHTML(m,i)).join("")
-    : '<div class="empty">No matches found.</div>';
-
+    <div class="card"><div class="muted">Wins in Loaded Matches</div><div class="stat">${wins}</div></div>`;
+  $("allMatches").innerHTML=matches.length
+    ?matches.map((m,i)=>matchHTML(m,i)).join("")
+    :'<div class="empty">No matches found.</div>';
   bindMatchClicks("allMatches");
 }
 
-function renderSquad() {
-  $("squadList").innerHTML = members.length
-    ? members.map(p => `
+function renderSquad(){
+  $("squadList").innerHTML=members.length
+    ?members.map(p=>`
       <div class="player">
         <strong>${escapeHTML(playerName(p))}</strong>
         <span class="muted">Preferred Position: ${escapeHTML(value(p,["position","proPosition","preferredPosition"],"Position unavailable"))}</span>
       </div>`).join("")
-    : '<div class="empty">EA returned no squad data.</div>';
+    :'<div class="empty">EA returned no squad data.</div>';
 }
 
-function renderPlayers() {
-  renderPlayers.sortKey ??= "goals";
-  renderPlayers.sortDirection ??= -1;
-
-  const columns = [["name","Player"],["games","Games"],["goals","Goals"],["assists","Assists"],["rating","Average Rating"]];
-
-  const getStat = (p,key) => {
-    const fields = {
+function renderPlayers(){
+  renderPlayers.sortKey??="goals";
+  renderPlayers.sortDirection??=-1;
+  const columns=[["name","Player"],["games","Games"],["goals","Goals"],["assists","Assists"],["rating","Average Rating"]];
+  const getStat=(p,key)=>{
+    const fields={
       name:["playername","playerName","name","username","gamertag","userName"],
       games:["gamesPlayed","games","appearances"],
       goals:["goals","goalsScored"],
@@ -590,39 +617,33 @@ function renderPlayers() {
     };
     return value(p,fields[key],"—");
   };
-
-  const sorted = [...members].sort((a,b) => {
-    const av = getStat(a,renderPlayers.sortKey);
-    const bv = getStat(b,renderPlayers.sortKey);
-    const an = Number(av), bn = Number(bv);
-    const comparison = !isNaN(an) && !isNaN(bn) ? an-bn : String(av).localeCompare(String(bv));
+  const sorted=[...members].sort((a,b)=>{
+    const av=getStat(a,renderPlayers.sortKey),bv=getStat(b,renderPlayers.sortKey);
+    const an=Number(av),bn=Number(bv);
+    const comparison=!isNaN(an)&&!isNaN(bn)?an-bn:String(av).localeCompare(String(bv));
     return comparison*renderPlayers.sortDirection;
   });
-
-  $("players").querySelector("thead").innerHTML =
-    "<tr>" + columns.map(([key,label]) =>
-      `<th onclick="renderPlayers.sortBy('${key}')" style="cursor:pointer">
-        ${label} ${renderPlayers.sortKey===key ? (renderPlayers.sortDirection===1?"↑":"↓") : "↕"}
-      </th>`).join("") + "</tr>";
-
-  $("playerStats").innerHTML = sorted.length
-    ? sorted.map(p => `<tr>
-        <td><strong>${escapeHTML(getStat(p,"name"))}</strong></td>
-        <td>${escapeHTML(getStat(p,"games"))}</td>
-        <td>${escapeHTML(getStat(p,"goals"))}</td>
-        <td>${escapeHTML(getStat(p,"assists"))}</td>
-        <td>${escapeHTML(getStat(p,"rating"))}</td>
-      </tr>`).join("")
-    : '<tr><td colspan="5">No player statistics returned by EA.</td></tr>';
+  $("players").querySelector("thead").innerHTML="<tr>"+columns.map(([key,label])=>
+    `<th onclick="renderPlayers.sortBy('${key}')" style="cursor:pointer">${label} ${renderPlayers.sortKey===key?(renderPlayers.sortDirection===1?"↑":"↓"):"↕"}</th>`
+  ).join("")+"</tr>";
+  $("playerStats").innerHTML=sorted.length
+    ?sorted.map(p=>`<tr>
+      <td><strong>${escapeHTML(getStat(p,"name"))}</strong></td>
+      <td>${escapeHTML(getStat(p,"games"))}</td>
+      <td>${escapeHTML(getStat(p,"goals"))}</td>
+      <td>${escapeHTML(getStat(p,"assists"))}</td>
+      <td>${escapeHTML(getStat(p,"rating"))}</td>
+    </tr>`).join("")
+    :'<tr><td colspan="5">No player statistics returned by EA.</td></tr>';
 }
 
-renderPlayers.sortBy = function(key) {
-  if (renderPlayers.sortKey===key) renderPlayers.sortDirection *= -1;
-  else {renderPlayers.sortKey=key;renderPlayers.sortDirection=-1;}
+renderPlayers.sortBy=function(key){
+  if(renderPlayers.sortKey===key)renderPlayers.sortDirection*=-1;
+  else{renderPlayers.sortKey=key;renderPlayers.sortDirection=-1;}
   renderPlayers();
 };
 
-const formationPositions = {
+const formationPositions={
   "4-3-3":["GK","LB","CB","CB","RB","CM","CM","CM","LW","ST","RW"],
   "4-2-3-1":["GK","LB","CB","CB","RB","CDM","CDM","CAM","LW","RW","ST"],
   "4-4-2":["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"],
@@ -630,62 +651,58 @@ const formationPositions = {
   "4-1-2-1-2":["GK","LB","CB","CB","RB","CDM","CM","CM","CAM","ST","ST"]
 };
 
-function renderLineup(keepOld = false) {
-  const positions = formationPositions[$("formation").value] || formationPositions["4-3-3"];
-  const old = keepOld ? [...document.querySelectorAll(".lineup-player")].map(s=>s.value) : [];
-
-  $("lineupSlots").innerHTML = positions.map((pos,i) => `
+function renderLineup(keepOld=false){
+  const positions=formationPositions[$("formation").value]||formationPositions["4-3-3"];
+  const old=keepOld?[...document.querySelectorAll(".lineup-player")].map(s=>s.value):[];
+  $("lineupSlots").innerHTML=positions.map((pos,i)=>`
     <div class="card">
       <div class="muted">${pos}</div>
       <select class="lineup-player" data-slot="${i}">
         <option value="">Select player</option>
-        ${members.map(p => {
-          const name = playerName(p);
+        ${members.map(p=>{
+          const name=playerName(p);
           return `<option value="${escapeHTML(name)}" ${old[i]===name?"selected":""}>${escapeHTML(name)}</option>`;
         }).join("")}
       </select>
     </div>`).join("");
 }
 
-function clearLineup() {
+function clearLineup(){
   document.querySelectorAll(".lineup-player").forEach(s=>s.value="");
 }
 
-/* ---------------- TACTICS BOARD ---------------- */
-
-const DEFAULT_TACTICS = [
-  {x:50,y:91},                 // 1 GK
-  {x:28,y:70},{x:50,y:73},{x:72,y:70}, // 2-4 defenders
-  {x:12,y:49},{x:32,y:48},{x:50,y:43},{x:68,y:48},{x:88,y:49}, // 5-9 midfield
-  {x:39,y:17},{x:61,y:17}      // 10-11 strikers
+/* TACTICS BOARD */
+const DEFAULT_TACTICS=[
+  {x:50,y:91},
+  {x:28,y:70},{x:50,y:73},{x:72,y:70},
+  {x:12,y:49},{x:32,y:48},{x:50,y:43},{x:68,y:48},{x:88,y:49},
+  {x:39,y:17},{x:61,y:17}
 ];
+const TACTICS_KEY="delMangoTactics";
 
-const TACTICS_KEY = "delMangoTactics";
-
-function getTacticPositions() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TACTICS_KEY));
-    if (Array.isArray(saved) && saved.length===11) return saved;
-  } catch(e) {}
+function getTacticPositions(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(TACTICS_KEY));
+    if(Array.isArray(saved)&&saved.length===11)return saved;
+  }catch(e){}
   return DEFAULT_TACTICS.map(p=>({...p}));
 }
 
-let tacticPositions = getTacticPositions();
+let tacticPositions=getTacticPositions();
 
-function saveTacticPositions() {
+function saveTacticPositions(){
   localStorage.setItem(TACTICS_KEY,JSON.stringify(tacticPositions));
 }
 
-function renderTactics() {
-  const pitch = $("tacticsPitch");
+function renderTactics(){
+  const pitch=$("tacticsPitch");
   pitch.querySelectorAll(".tactic-player").forEach(el=>el.remove());
-
-  tacticPositions.forEach((position,index) => {
-    const player = document.createElement("div");
-    player.className = "tactic-player";
-    player.textContent = String(index+1);
-    player.style.left = position.x + "%";
-    player.style.top = position.y + "%";
+  tacticPositions.forEach((position,index)=>{
+    const player=document.createElement("div");
+    player.className="tactic-player";
+    player.textContent=String(index+1);
+    player.style.left=position.x+"%";
+    player.style.top=position.y+"%";
     player.setAttribute("role","button");
     player.setAttribute("aria-label","Move player number "+(index+1));
     player.addEventListener("pointerdown",startTacticDrag);
@@ -693,63 +710,60 @@ function renderTactics() {
   });
 }
 
-let draggingTactic = null;
+let draggingTactic=null;
 
-function startTacticDrag(event) {
+function startTacticDrag(event){
   event.preventDefault();
-  draggingTactic = event.currentTarget;
+  draggingTactic=event.currentTarget;
   draggingTactic.setPointerCapture(event.pointerId);
   draggingTactic.addEventListener("pointermove",moveTacticDrag);
   draggingTactic.addEventListener("pointerup",endTacticDrag,{once:true});
   draggingTactic.addEventListener("pointercancel",endTacticDrag,{once:true});
 }
 
-function moveTacticDrag(event) {
-  if (!draggingTactic) return;
-  const rect = $("tacticsPitch").getBoundingClientRect();
-  const x = Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
-  const y = Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
-  draggingTactic.style.left = x+"%";
-  draggingTactic.style.top = y+"%";
+function moveTacticDrag(event){
+  if(!draggingTactic)return;
+  const rect=$("tacticsPitch").getBoundingClientRect();
+  const x=Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
+  const y=Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
+  draggingTactic.style.left=x+"%";
+  draggingTactic.style.top=y+"%";
 }
 
-function endTacticDrag(event) {
-  if (!draggingTactic) return;
-  const index = Number(draggingTactic.textContent)-1;
-  const rect = $("tacticsPitch").getBoundingClientRect();
-  const x = Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
-  const y = Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
-
-  tacticPositions[index] = {x,y};
+function endTacticDrag(event){
+  if(!draggingTactic)return;
+  const index=Number(draggingTactic.textContent)-1;
+  const rect=$("tacticsPitch").getBoundingClientRect();
+  const x=Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
+  const y=Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
+  tacticPositions[index]={x,y};
   draggingTactic.removeEventListener("pointermove",moveTacticDrag);
-  draggingTactic = null;
+  draggingTactic=null;
   saveTacticPositions();
   renderTactics();
 }
 
-function resetTactics() {
-  tacticPositions = DEFAULT_TACTICS.map(p=>({...p}));
+function resetTactics(){
+  tacticPositions=DEFAULT_TACTICS.map(p=>({...p}));
   saveTacticPositions();
   renderTactics();
 }
 
-/* ---------------- CORNER ROUTINES ---------------- */
+/* CORNER ROUTINES */
+let currentCornerRoutine="normal";
 
-let currentCornerRoutine = "normal";
-
-function cornerDiagram(type) {
-  const normal = [
+function cornerDiagram(type){
+  const normal=[
     {n:"1",x:50,y:55},{n:"2",x:38,y:36},{n:"3",x:61,y:25},
     {n:"4",x:50,y:18},{n:"5",x:28,y:16},{n:"6",x:72,y:16},
     {n:"7",x:18,y:55},{n:"8",x:82,y:55}
   ];
-  const short = [
+  const short=[
     {n:"1",x:50,y:56},{n:"2",x:37,y:45},{n:"3",x:62,y:44},
     {n:"4",x:49,y:35},{n:"5",x:28,y:26},{n:"6",x:72,y:26},
     {n:"7",x:18,y:56},{n:"8",x:82,y:56}
   ];
-  const dots = type==="normal" ? normal : short;
-
+  const dots=type==="normal"?normal:short;
   return `<div class="corner-diagram">
     <div class="corner-box"></div><div class="corner-goal"></div>
     ${dots.map(d=>`<div class="corner-dot" style="left:${d.x}%;top:${d.y}%">${d.n}</div>`).join("")}
@@ -757,18 +771,16 @@ function cornerDiagram(type) {
   </div>`;
 }
 
-function renderCornerRoutine(type=currentCornerRoutine) {
-  currentCornerRoutine = type;
-
-  document.querySelectorAll("[data-corner]").forEach(button => {
+function renderCornerRoutine(type=currentCornerRoutine){
+  currentCornerRoutine=type;
+  document.querySelectorAll("[data-corner]").forEach(button=>{
     button.classList.toggle("active",button.dataset.corner===type);
   });
-
-  const isNormal = type==="normal";
-  $("cornerRoutine").innerHTML = `
+  const isNormal=type==="normal";
+  $("cornerRoutine").innerHTML=`
     ${cornerDiagram(type)}
     <div class="corner-explain">
-      ${isNormal ? `
+      ${isNormal?`
         <strong class="green">Normal corner setup</strong><br>
         • Big ST starts in the middle of the box and attacks the main delivery.<br>
         • Small ST positions himself in front of the big ST, towards the side with more space.<br>
@@ -777,7 +789,7 @@ function renderCornerRoutine(type=currentCornerRoutine) {
         • The other CB stays back for defensive cover.<br>
         • The remaining players stay back or cover the edge of the box.<br>
         • The winger who is not taking the corner moves into the middle.
-      ` : `
+      `:`
         <strong class="green">Short corner setup</strong><br>
         • Big ST, Small ST, one CB and CAM begin around the edge of the box.<br>
         • Play the short pass and create a better angle for the cross.<br>
@@ -793,121 +805,91 @@ document.querySelectorAll("[data-corner]").forEach(button=>{
   button.addEventListener("click",()=>renderCornerRoutine(button.dataset.corner));
 });
 
-/* ---------------- CONTRACTS: ONE PER BROWSER ---------------- */
+/* CONTRACTS: ONE PER BROWSER */
+const CONTRACT_KEY="delMangoContractSubmission";
 
-const CONTRACT_KEY = "delMangoContractSubmission";
-
-function getDeviceContract() {
-  try {
-    return JSON.parse(localStorage.getItem(CONTRACT_KEY) || "null");
-  } catch(e) {
-    return null;
-  }
+function getDeviceContract(){
+  try{return JSON.parse(localStorage.getItem(CONTRACT_KEY)||"null");}
+  catch(e){return null;}
 }
 
-function renderContracts() {
-  const contract = getDeviceContract();
-  const form = $("contractForm");
-  const message = $("contractMessage");
-  const list = $("contractList");
+function renderContracts(){
+  const contract=getDeviceContract();
+  const form=$("contractForm");
+  const message=$("contractMessage");
+  const list=$("contractList");
 
-  if (contract) {
-    form.style.display = "none";
-    message.style.display = "block";
-    message.innerHTML = `
+  if(contract){
+    form.style.display="none";
+    message.style.display="block";
+    message.innerHTML=`
       <strong class="green">Contract already submitted on this device.</strong>
-      <div class="muted" style="margin-top:7px">
-        This browser has already used its one submission.
-      </div>`;
-    list.innerHTML = `
+      <div class="muted" style="margin-top:7px">This browser has already used its one submission.</div>`;
+    list.innerHTML=`
       <div class="contract-entry">
-        <div>
-          <strong>${escapeHTML(contract.name)}</strong>
-          <span class="muted">${escapeHTML(contract.games)} games committed</span>
-        </div>
+        <div><strong>${escapeHTML(contract.name)}</strong>
+        <span class="muted">${escapeHTML(contract.games)} games committed</span></div>
         <span class="pill">SUBMITTED</span>
       </div>`;
-  } else {
-    form.style.display = "block";
-    message.style.display = "none";
-    list.innerHTML = '<div class="empty">No contract submitted from this browser yet.</div>';
+  }else{
+    form.style.display="block";
+    message.style.display="none";
+    list.innerHTML='<div class="empty">No contract submitted from this browser yet.</div>';
   }
 }
 
 $("contractForm").addEventListener("submit",event=>{
   event.preventDefault();
-
-  // Check again at submission time, not just when the page loads.
-  if (getDeviceContract()) {
+  if(getDeviceContract()){
     renderContracts();
     alert("This browser has already submitted a contract.");
     return;
   }
-
-  const name = $("contractName").value.trim();
-  const games = Number($("contractGames").value);
-
-  if (!name || !Number.isInteger(games) || games<1 || games>100) {
+  const name=$("contractName").value.trim();
+  const games=Number($("contractGames").value);
+  if(!name||!Number.isInteger(games)||games<1||games>100){
     alert("Enter your name and a number of games between 1 and 100.");
     return;
   }
-
-  const contract = {
-    name,
-    games,
-    submittedAt:new Date().toISOString()
-  };
-
-  try {
-    // One saved contract record per browser storage area.
+  const contract={name,games,submittedAt:new Date().toISOString()};
+  try{
     localStorage.setItem(CONTRACT_KEY,JSON.stringify(contract));
-  } catch(error) {
+  }catch(error){
     alert("Your browser could not save the contract. Check its storage settings.");
     return;
   }
-
   renderContracts();
   alert("Contract submitted successfully!");
 });
 
-/* ---------------- DATA LOADING ---------------- */
-
-async function loadClub() {
-  try {
-    const response = await fetch(`/api/club/${CLUB_ID}`);
-    if (!response.ok) throw new Error("Club API returned " + response.status);
-
-    clubData = await response.json();
-    if (clubData.error) throw new Error(clubData.error);
-
-    members = Array.isArray(clubData.members) ? clubData.members : [];
-
+/* DATA LOADING */
+async function loadClub(){
+  try{
+    const response=await fetch(`/api/club/${CLUB_ID}`);
+    if(!response.ok)throw new Error("Club API returned "+response.status);
+    clubData=await response.json();
+    if(clubData.error)throw new Error(clubData.error);
+    members=Array.isArray(clubData.members)?clubData.members:[];
     renderOverview();
     renderMatches();
     renderSquad();
     renderPlayers();
     renderLineup();
-
-    $("status").textContent = "● Connected · Del Mango CF · Live EA data";
-    $("status").style.color = "var(--green)";
-  } catch(error) {
-    $("status").textContent = "Connection error: " + error.message;
-    $("status").style.color = "var(--red)";
-    $("overviewStats").innerHTML =
-      '<div class="empty">Could not load club data. Refresh the page to try again.</div>';
+    $("status").textContent="● Connected · Del Mango CF · Live EA data";
+    $("status").style.color="var(--orange)";
+  }catch(error){
+    $("status").textContent="Connection error: "+error.message;
+    $("status").style.color="var(--red)";
+    $("overviewStats").innerHTML='<div class="empty">Could not load club data. Refresh the page to try again.</div>';
   }
 }
 
-/* ---------------- NAVIGATION & BUTTONS ---------------- */
-
+/* NAVIGATION */
 document.querySelectorAll("nav button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-  });
+  button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
 $("backToMatches").addEventListener("click",()=>showPage("matches"));
-
 $("formation").addEventListener("change",()=>renderLineup(true));
 $("clearLineup").addEventListener("click",clearLineup);
 $("resetTactics").addEventListener("click",resetTactics);
