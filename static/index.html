@@ -60,7 +60,7 @@ tr:last-child td{border-bottom:0}
 .event-minute{color:var(--orange);font-weight:bold;min-width:42px}
 .event-player{font-weight:bold}
 .event-assist{color:var(--muted);font-size:12px;margin-top:3px}
-.detail-note{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px}
+.detail-note{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6}
 .contribution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .contribution-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:17px}
 .contribution-card h3{color:var(--orange);margin-bottom:13px}
@@ -124,6 +124,46 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .setpiece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .setpiece{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px}
 .setpiece strong{display:block;margin-bottom:7px;color:var(--orange)}
+
+/* HISTORICAL MATCH LINEUP */
+.match-lineup-section{margin-top:25px}
+.match-lineup-pitch{
+  position:relative;width:100%;max-width:850px;margin:14px auto;
+  aspect-ratio:1.25/1;background:#245b35;border:3px solid #d5e4d1;
+  border-radius:7px;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%);
+}
+.match-pitch-mark{position:absolute;border:2px solid rgba(255,255,255,.65);pointer-events:none}
+.match-pitch-half{left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.65)}
+.match-pitch-circle{width:22%;aspect-ratio:1;border-radius:50%;left:39%;top:39%}
+.match-pitch-box-top{width:58%;height:17%;left:21%;top:0;border-top:0}
+.match-pitch-box-bottom{width:58%;height:17%;left:21%;bottom:0;border-bottom:0}
+.match-pitch-small-top{width:28%;height:7%;left:36%;top:0;border-top:0}
+.match-pitch-small-bottom{width:28%;height:7%;left:36%;bottom:0;border-bottom:0}
+.match-pitch-player{
+  position:absolute;transform:translate(-50%,-50%);z-index:3;
+  width:clamp(58px,10%,82px);min-height:43px;padding:5px 3px;
+  border:1px solid white;border-radius:8px;background:#17140f;
+  color:white;text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.match-pitch-player strong{font-size:clamp(8px,1.3vw,11px);line-height:1.15;overflow-wrap:anywhere}
+.match-pitch-player .position-label{font-size:9px;color:var(--orange);font-weight:bold}
+.match-pitch-player .match-player-events{font-size:9px;line-height:1.2;color:#fff}
+.match-pitch-player .match-player-rating{font-size:10px;color:var(--yellow);font-weight:bold}
+.match-pitch-player.has-goal{border-color:var(--orange)}
+.match-pitch-player.has-red{border-color:var(--red)}
+.match-pitch-player.has-yellow{box-shadow:0 0 0 1px var(--yellow),0 2px 8px rgba(0,0,0,.4)}
+.match-lineup-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0}
+.match-player-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.match-player-item{padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:9px}
+.match-player-item strong{display:block;margin-bottom:6px}
+.match-player-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.match-player-item .player-event-line{margin-top:7px;color:var(--orange);font-size:12px}
+.match-substitutes{margin-top:20px}
+.match-substitutes h3{color:var(--orange)}
+.match-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:600px){
   h1{font-size:27px}main{padding:20px 4%}
   .result{padding:13px}.score{font-size:17px}
@@ -131,6 +171,10 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   .contract-entry{align-items:flex-start;flex-direction:column}
   .hero{padding:22px}.hero-logo{width:95px;height:95px}
   .logo{width:65px;height:65px}
+  .match-pitch-player{width:17%;min-height:35px;padding:3px 1px}
+  .match-pitch-player strong{font-size:8px}
+  .match-pitch-player .position-label,.match-pitch-player .match-player-events{font-size:7px}
+  .match-pitch-player .match-player-rating{font-size:8px}
 }
 </style>
 </head>
@@ -314,42 +358,25 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   </div>
   <p class="small-note">Contracts are shared through the Del Mango CF server. All visitors can view submitted contracts from their own devices.</p>
 </section>
-  <section class="page" id="links">
+
+<section class="page" id="links">
   <h2>Club Links</h2>
-  <div class="muted" style="margin-bottom:18px">
-    Follow Del Mango CF and join our community.
-  </div>
-
+  <div class="muted" style="margin-bottom:18px">Follow Del Mango CF and join our community.</div>
   <div class="info-grid">
-
     <div class="info-card">
       <strong>TIKTOK</strong>
       <span>Follow our TikTok for club content, highlights and updates.</span>
       <div style="margin-top:15px">
-        <a href="https://www.tiktok.com/@ikonzstiktok"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="action"
-           style="display:inline-block;text-decoration:none">
-          Visit TikTok ↗
-        </a>
+        <a href="https://www.tiktok.com/@ikonzstiktok" target="_blank" rel="noopener noreferrer" class="action" style="display:inline-block;text-decoration:none">Visit TikTok ↗</a>
       </div>
     </div>
-
     <div class="info-card">
       <strong>DISCORD</strong>
       <span>Join the official Del Mango CF Discord community.</span>
       <div style="margin-top:15px">
-        <a href="https://discord.gg/DfrcE854mP"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="action"
-           style="display:inline-block;text-decoration:none">
-          Join Discord ↗
-        </a>
+        <a href="https://discord.gg/DfrcE854mP" target="_blank" rel="noopener noreferrer" class="action" style="display:inline-block;text-decoration:none">Join Discord ↗</a>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -450,8 +477,7 @@ function matchHTML(m,index){
   const date=m.timestamp?new Date(m.timestamp).toLocaleDateString():"Date unavailable";
   const type=(m._type||m.matchType||"Match").replace("Match","");
   return `
-    <div class="result match-clickable" data-match-index="${index}" role="button" tabindex="0"
-      aria-label="View match against ${escapeHTML(opponent)}">
+    <div class="result match-clickable" data-match-index="${index}" role="button" tabindex="0" aria-label="View match against ${escapeHTML(opponent)}">
       <div><strong>${escapeHTML(opponent)}</strong>
         <div class="muted">${escapeHTML(type)} · ${escapeHTML(date)} · View details →</div>
       </div>
@@ -486,6 +512,276 @@ function eventMinute(event){
   return String(minute).match(/['′]/)?String(minute):`${minute}'`;
 }
 
+/* MATCH LINEUP HELPERS */
+
+function firstAvailable(obj,keys){
+  for(const key of keys){
+    const v=obj?.[key];
+    if(v!==undefined&&v!==null&&v!=="")return v;
+  }
+  return null;
+}
+
+function matchPosition(player){
+  return firstAvailable(player,[
+    "position","proPosition","playerPosition","player_position",
+    "startingPosition","starting_position","fieldPosition","role"
+  ]);
+}
+
+function normalisePosition(raw){
+  if(raw===null||raw===undefined)return null;
+
+  const p=String(raw).trim().toUpperCase()
+    .replace(/[_-]/g," ")
+    .replace(/\s+/g," ");
+
+  const positions={
+    "GK":"GK","GOALKEEPER":"GK","GOAL KEEPER":"GK",
+    "CB":"CB","CENTRE BACK":"CB","CENTER BACK":"CB",
+    "LCB":"LCB","RCB":"RCB",
+    "LB":"LB","LEFT BACK":"LB",
+    "RB":"RB","RIGHT BACK":"RB",
+    "LWB":"LWB","LEFT WING BACK":"LWB",
+    "RWB":"RWB","RIGHT WING BACK":"RWB",
+    "CDM":"CDM","DEFENSIVE MIDFIELDER":"CDM",
+    "CM":"CM","CENTRAL MIDFIELDER":"CM",
+    "LCM":"LCM","RCM":"RCM",
+    "CAM":"CAM","ATTACKING MIDFIELDER":"CAM",
+    "LM":"LM","LEFT MIDFIELDER":"LM",
+    "RM":"RM","RIGHT MIDFIELDER":"RM",
+    "LW":"LW","LEFT WINGER":"LW",
+    "RW":"RW","RIGHT WINGER":"RW",
+    "ST":"ST","STRIKER":"ST","CF":"CF","CENTRE FORWARD":"CF"
+  };
+
+  if(positions[p])return positions[p];
+
+  const numeric={
+    "0":"GK","1":"LB","2":"CB","3":"CB","4":"RB",
+    "5":"CDM","6":"CM","7":"CAM","8":"LW","9":"RW","10":"ST"
+  };
+
+  return numeric[p]||null;
+}
+
+const MATCH_POSITION_COORDS={
+  GK:[50,91],
+  LB:[13,72],LCB:[35,74],CB:[50,75],RCB:[65,74],RB:[87,72],
+  LWB:[12,58],RWB:[88,58],
+  CDM:[50,62],LCM:[34,55],CM:[50,53],RCM:[66,55],
+  LM:[17,43],RM:[83,43],
+  CAM:[50,39],LW:[18,25],RW:[82,25],CF:[50,20],ST:[50,14]
+};
+
+function getMatchPlayerName(player){
+  return value(player,[
+    "playername","playerName","name","username","gamertag","userName","proName"
+  ],"Unknown player");
+}
+
+function getPlayerGoals(player){
+  return number(player,["goals","goalsScored","goalCount"]);
+}
+
+function getPlayerAssists(player){
+  return number(player,["assists","goalAssists","assistCount"]);
+}
+
+function getPlayerRating(player){
+  return firstAvailable(player,[
+    "ratingAve","rating","matchRating","playerRating","proRating","ratingAverage"
+  ]);
+}
+
+function getPlayerYellowCards(player){
+  return number(player,["yellowCards","yellowCard","yellows","yellow_card"]);
+}
+
+function getPlayerRedCards(player){
+  return number(player,["redCards","redCard","reds","red_card"]);
+}
+
+function isSubstitute(player){
+  const explicit=firstAvailable(player,[
+    "isSubstitute","substitute","isSub","isSubbedIn","cameOnAsSub"
+  ]);
+
+  if(explicit===true||explicit===1||String(explicit).toLowerCase()==="true")return true;
+
+  const status=String(firstAvailable(player,[
+    "playerStatus","lineupStatus","status","appearanceType"
+  ])||"").toLowerCase();
+
+  if(status.includes("sub"))return true;
+
+  const subMinute=firstAvailable(player,[
+    "subOnMinute","substitutionMinute","subInMinute","enteredMinute"
+  ]);
+
+  if(subMinute!==null)return true;
+
+  return false;
+}
+
+function getPlayerMatchEvents(player){
+  const events=[];
+  const goals=getPlayerGoals(player);
+  const assists=getPlayerAssists(player);
+  const rating=getPlayerRating(player);
+  const yellow=getPlayerYellowCards(player);
+  const red=getPlayerRedCards(player);
+
+  if(goals)events.push(`⚽ ${goals}`);
+  if(assists)events.push(`A ${assists}`);
+  if(yellow)events.push(`🟨 ${yellow>1?yellow+"x":""}`);
+  if(red)events.push(`🟥 ${red>1?red+"x":""}`);
+
+  return {events,rating,goals,assists,yellow,red};
+}
+
+function matchPlayerCard(player){
+  const name=getMatchPlayerName(player);
+  const position=normalisePosition(matchPosition(player));
+  const stats=getPlayerMatchEvents(player);
+  const ratingText=stats.rating!==null?`Rating ${escapeHTML(stats.rating)}`:"Rating unavailable";
+
+  const eventText=stats.events.length
+    ?stats.events.map(escapeHTML).join(" · ")
+    :"No recorded goal or card events";
+
+  return `
+    <div class="match-player-item">
+      <strong>${escapeHTML(name)}</strong>
+      <div class="match-player-meta">
+        ${position?`<span>${escapeHTML(position)}</span>`:""}
+        <span>${ratingText}</span>
+      </div>
+      <div class="player-event-line">${eventText}</div>
+    </div>`;
+}
+
+function renderMatchPitch(players){
+  const positioned=[];
+  const unpositioned=[];
+
+  players.forEach(player=>{
+    const pos=normalisePosition(matchPosition(player));
+    if(pos&&MATCH_POSITION_COORDS[pos]){
+      positioned.push({player,pos,coords:MATCH_POSITION_COORDS[pos]});
+    }else{
+      unpositioned.push(player);
+    }
+  });
+
+  if(!positioned.length){
+    return {
+      html:`<div class="detail-note">EA returned match player records, but no usable historical positions were included. The pitch lineup cannot be placed accurately without those positions. Player match records are listed below instead.</div>`,
+      unpositioned,
+      positionedCount:0
+    };
+  }
+
+  const pitchPlayers=positioned.map(({player,pos,coords})=>{
+    const stats=getPlayerMatchEvents(player);
+    const classes=[
+      stats.goals?"has-goal":"",
+      stats.yellow?"has-yellow":"",
+      stats.red?"has-red":""
+    ].filter(Boolean).join(" ");
+
+    const eventParts=[];
+    if(stats.goals)eventParts.push(`⚽${stats.goals}`);
+    if(stats.assists)eventParts.push(`A${stats.assists}`);
+    if(stats.yellow)eventParts.push("🟨");
+    if(stats.red)eventParts.push("🟥");
+
+    return `
+      <div class="match-pitch-player ${classes}"
+        style="left:${coords[0]}%;top:${coords[1]}%"
+        title="${escapeHTML(getMatchPlayerName(player))} · ${escapeHTML(pos)}">
+        <span class="position-label">${escapeHTML(pos)}</span>
+        <strong>${escapeHTML(getMatchPlayerName(player))}</strong>
+        ${stats.rating!==null?`<span class="match-player-rating">${escapeHTML(stats.rating)}</span>`:""}
+        ${eventParts.length?`<span class="match-player-events">${eventParts.map(escapeHTML).join(" ")}</span>`:""}
+      </div>`;
+  }).join("");
+
+  return {
+    html:`
+      <div class="match-lineup-pitch">
+        <div class="match-pitch-mark match-pitch-half"></div>
+        <div class="match-pitch-mark match-pitch-circle"></div>
+        <div class="match-pitch-mark match-pitch-box-top"></div>
+        <div class="match-pitch-mark match-pitch-box-bottom"></div>
+        <div class="match-pitch-mark match-pitch-small-top"></div>
+        <div class="match-pitch-mark match-pitch-small-bottom"></div>
+        ${pitchPlayers}
+      </div>`,
+    unpositioned,
+    positionedCount:positioned.length
+  };
+}
+
+function renderHistoricalLineup(match){
+  const records=getMatchPlayerStats(match);
+
+  if(!records.length){
+    return `
+      <div class="match-lineup-section">
+        <div class="match-section-heading"><h3>Match Lineup</h3></div>
+        <div class="detail-note">EA has not returned player records for this specific match. The current squad is not used as a replacement for historical match data.</div>
+      </div>`;
+  }
+
+  const starters=records.filter(player=>!isSubstitute(player));
+  const substitutes=records.filter(player=>isSubstitute(player));
+
+  const pitch=renderMatchPitch(starters);
+  const playerList=starters.length
+    ?starters.map(matchPlayerCard).join("")
+    :'<div class="detail-note">No starting-player records were identified.</div>';
+
+  const substituteHTML=substitutes.length
+    ?`<div class="match-substitutes">
+        <h3>Substitutes</h3>
+        <div class="match-player-list">${substitutes.map(matchPlayerCard).join("")}</div>
+      </div>`
+    :"";
+
+  const unpositionedHTML=pitch.unpositioned.length
+    ?`<div class="match-substitutes">
+        <h3>Players without position data</h3>
+        <div class="match-player-list">${pitch.unpositioned.map(matchPlayerCard).join("")}</div>
+      </div>`
+    :"";
+
+  return `
+    <div class="match-lineup-section">
+      <div class="match-section-heading">
+        <h3>Match Lineup</h3>
+        <span class="pill">${records.length} EA player records</span>
+      </div>
+      <div class="muted" style="margin-bottom:12px">Historical player data for this match</div>
+      ${pitch.html}
+      <div class="match-lineup-legend">
+        <span>⚽ Goals</span>
+        <span>A Assists</span>
+        <span>🟨 Yellow card</span>
+        <span>🟥 Red card</span>
+        <span>Rating shown when available</span>
+      </div>
+      ${pitch.positionedCount?`
+        <div class="muted" style="text-align:center;margin:10px 0 15px">
+          ${pitch.positionedCount} player${pitch.positionedCount===1?"":"s"} placed using EA position data
+        </div>`:""}
+      <h3 style="margin-top:22px">Starting Players</h3>
+      <div class="match-player-list">${playerList}</div>
+      ${unpositionedHTML}
+      ${substituteHTML}
+    </div>`;
+}
+
 function renderMatchDetail(index){
   const match=getMatches()[index];
   if(!match)return;
@@ -518,7 +814,7 @@ function renderMatchDetail(index){
     </div>`;
 
   const statsNote=contributions.recordsFound
-    ? `<div class="detail-note" style="margin-top:13px">Player contributions are matched to this specific match using its EA match ID. EA has not supplied individual scoring minutes in these records.</div>`
+    ? `<div class="detail-note" style="margin-top:13px">Player contributions are matched to this specific match using its EA match ID. Individual scoring minutes are shown only when EA provides event data.</div>`
     : `<div class="detail-note" style="margin-top:13px">No player statistics could be matched to this match yet. The final score is available, but EA has not returned matching player records.</div>`;
 
   $("matchDetailContent").innerHTML=`
@@ -530,6 +826,9 @@ function renderMatchDetail(index){
       <div class="match-score-large">${goals} – ${against}</div>
       <div class="muted">Final score</div>
     </div>
+
+    ${renderHistoricalLineup(match)}
+
     <div class="section"><h3>Goals & assists</h3>
       ${eventRows?`<div class="event-list">${eventRows}</div>`:contributionHTML}
       ${statsNote}
@@ -875,10 +1174,7 @@ $("contractForm").addEventListener("submit",async event=>{
     const response=await fetch("/api/contracts",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        name:name,
-        games:games
-      })
+      body:JSON.stringify({name:name,games:games})
     });
 
     const data=await response.json();
@@ -890,7 +1186,6 @@ $("contractForm").addEventListener("submit",async event=>{
       '<strong class="green">Contract submitted successfully!</strong><div class="muted" style="margin-top:6px">Your contract is now visible to the whole club.</div>';
 
     $("contractForm").reset();
-
     await loadContracts();
 
   }catch(error){
@@ -932,7 +1227,6 @@ async function loadClub(){
     renderSquad();
     renderPlayers();
 
-    // Preserve the current lineup selections during automatic updates.
     const formation=$("formation");
     if(formation){
       const previousFormation=formation.value;
@@ -940,19 +1234,13 @@ async function loadClub(){
       formation.value=previousFormation;
     }
 
-    // Keep an open match detail updated when the match still exists.
     if($("matchDetail").classList.contains("active")&&activeMatchDetailId){
       const matches=getMatches();
       const index=matches.findIndex(m=>
         String(m.matchId??m.matchID??m.id??"")===activeMatchDetailId
       );
       if(index>=0){
-        const detailIsOpen=$("matchDetail").classList.contains("active");
-        if(detailIsOpen){
-          const currentPage=document.querySelector(".page.active")?.id;
-          renderMatchDetail(index);
-          if(currentPage==="matchDetail")showPage("matchDetail","matches");
-        }
+        renderMatchDetail(index);
       }
     }
 
@@ -995,14 +1283,8 @@ loadClub();
 
 /* AUTOMATIC UPDATES */
 
-setInterval(()=>{
-  loadClub();
-},EA_REFRESH_MS);
-
-setInterval(()=>{
-  loadContracts();
-},CONTRACT_REFRESH_MS);
-
+setInterval(()=>loadClub(),EA_REFRESH_MS);
+setInterval(()=>loadContracts(),CONTRACT_REFRESH_MS);
 </script>
 </body>
 </html>
