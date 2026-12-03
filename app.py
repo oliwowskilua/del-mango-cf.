@@ -71,7 +71,9 @@ def club_data(club_id):
             club_id, output="raw"
         )
 
+    
         matches = {}
+        match_players = {}
 
         for match_type in [
             "leagueMatch",
@@ -85,12 +87,22 @@ def club_data(club_id):
                 output="records"
             )
 
-        return jsonify({
+            match_players[match_type] = api.get_match_players(
+                club_id,
+                match_type=match_type,
+                count=10,
+                include_events=True,
+                output="records"
+            )
+
+
+              return jsonify({
             "info": info.get(str(club_id), {}),
             "overall": overall[0] if isinstance(overall, list) and overall else {},
             "members": members.get("members", []) if isinstance(members, dict) else [],
             "careerMembers": career.get("members", []) if isinstance(career, dict) else [],
             "matches": matches,
+            "matchPlayers": match_players,
             "platform": DEFAULT_PLATFORM
         })
 
