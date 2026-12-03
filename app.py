@@ -16,6 +16,8 @@ HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Origin": "https://www.ea.com",
     "Referer": "https://www.ea.com/",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Connection": "keep-alive",
 }
 
 def ea_get(endpoint, params):
