@@ -48,6 +48,12 @@ tr:last-child td{border-bottom:0}
 .event-player{font-weight:bold}
 .event-assist{color:var(--muted);font-size:12px;margin-top:3px}
 .detail-note{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px}
+.contribution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.contribution-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:17px}
+.contribution-card h3{color:var(--green);margin-bottom:13px}
+.contribution-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.contribution-row:last-child{border-bottom:0}
+.contribution-count{color:var(--green);font-weight:bold;white-space:nowrap}
 .win{color:var(--green)}.loss{color:var(--red)}.draw{color:var(--yellow)}
 .pill{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted);font-size:11px}
 input,select{background:#0b120d;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%}
@@ -58,7 +64,12 @@ button.action{background:var(--green);color:#10170d;border:0;border-radius:7px;p
 .empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
 #status{color:var(--muted);font-size:12px;margin-top:12px}
 footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px}
-@media(max-width:600px){h1{font-size:27px}main{padding:20px 4%}.result{padding:13px}.score{font-size:17px}}
+@media(max-width:600px){
+  h1{font-size:27px}
+  main{padding:20px 4%}
+  .result{padding:13px}
+  .score{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -155,7 +166,9 @@ const $ = id => document.getElementById(id);
 
 function value(obj, keys, fallback = "—") {
   for (const key of keys) {
-    if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
+    if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") {
+      return obj[key];
+    }
   }
   return fallback;
 }
@@ -166,7 +179,14 @@ function number(obj, keys) {
 }
 
 function playerName(p) {
-  return value(p, ["playername","playerName","name","username","gamertag","userName"], "Unknown player");
+  return value(p, [
+    "playername",
+    "playerName",
+    "name",
+    "username",
+    "gamertag",
+    "userName"
+  ], "Unknown player");
 }
 
 function escapeHTML(input) {
@@ -199,20 +219,111 @@ function getMatches() {
 function matchDate(m) {
   if (!m.timestamp) return "Date unavailable";
   const parsed = new Date(m.timestamp);
-  return Number.isNaN(parsed.getTime()) ? "Date unavailable" : parsed.toLocaleString();
+  return Number.isNaN(parsed.getTime())
+    ? "Date unavailable"
+    : parsed.toLocaleString();
+}
+
+/*
+  Gets player statistics belonging to one specific match.
+
+  EA returns match results and match player statistics separately.
+  We connect them through matchId and match type.
+*/
+function getMatchPlayerStats(match) {
+  const allMatchPlayers = clubData?.matchPlayers || {};
+  const playersForType = allMatchPlayers[match._type] || [];
+
+  if (!Array.isArray(playersForType)) return [];
+
+  const matchId = String(
+    match.matchId ?? match.matchID ?? match.id ?? ""
+  );
+
+  if (!matchId) return [];
+
+  return playersForType.filter(player => {
+    const playerMatchId = String(
+      player.matchId ??
+      player.matchID ??
+      player.match_id ??
+      ""
+    );
+
+    return playerMatchId === matchId;
+  });
+}
+
+/*
+  Builds separate goalscorer and assist lists.
+  It does not invent goal minutes or connect an assist
+  to a particular goal when EA does not provide that detail.
+*/
+function getMatchContributions(match) {
+  const records = getMatchPlayerStats(match);
+
+  const goals = [];
+  const assists = [];
+
+  records.forEach(player => {
+    const name = playerName(player);
+    const goalCount = Number(player.goals ?? player.goalsScored ?? 0);
+    const assistCount = Number(player.assists ?? player.goalAssists ?? 0);
+
+    if (Number.isFinite(goalCount) && goalCount > 0) {
+      goals.push({
+        name,
+        count: goalCount
+      });
+    }
+
+    if (Number.isFinite(assistCount) && assistCount > 0) {
+      assists.push({
+        name,
+        count: assistCount
+      });
+    }
+  });
+
+  goals.sort((a,b) => b.count - a.count);
+  assists.sort((a,b) => b.count - a.count);
+
+  return { goals, assists, recordsFound: records.length };
+}
+
+function contributionRows(items, emptyText) {
+  if (!items.length) {
+    return `<div class="muted">${emptyText}</div>`;
+  }
+
+  return items.map(item => `
+    <div class="contribution-row">
+      <strong>${escapeHTML(item.name)}</strong>
+      <span class="contribution-count">× ${item.count}</span>
+    </div>
+  `).join("");
 }
 
 function matchHTML(m, index) {
-  const opponent = value(m, ["opponentName","opponent","opponentClubName"], "Opponent");
+  const opponent = value(
+    m,
+    ["opponentName","opponent","opponentClubName"],
+    "Opponent"
+  );
+
   const goals = value(m, ["goals"], "?");
   const against = value(m, ["goalsAgainst"], "?");
+
   const result = m.result || (
     Number(goals)>Number(against) ? "win" :
     Number(goals)<Number(against) ? "loss" : "draw"
   );
 
   const cls = String(result).toLowerCase();
-  const date = m.timestamp ? new Date(m.timestamp).toLocaleDateString() : "Date unavailable";
+  const date = m.timestamp
+    ? new Date(m.timestamp).toLocaleDateString()
+    : "Date unavailable";
+
   const type = (m._type || m.matchType || "Match").replace("Match","");
 
   return `
@@ -231,11 +342,17 @@ function matchHTML(m, index) {
 }
 
 function showPage(pageId, navPage = null) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
   $(pageId).classList.add("active");
 
   document.querySelectorAll("nav button").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === (navPage || pageId));
+    b.classList.toggle(
+      "active",
+      b.dataset.page === (navPage || pageId)
+    );
   });
 }
 
@@ -263,30 +380,63 @@ function getMatchEvents(m) {
 }
 
 function eventMinute(event) {
-  const minute = value(event, ["minute","matchMinute","time","goalMinute","eventTime"], "");
+  const minute = value(
+    event,
+    ["minute","matchMinute","time","goalMinute","eventTime"],
+    ""
+  );
+
   if (minute === "") return "—";
-  return String(minute).match(/['′]/) ? String(minute) : `${minute}'`;
+
+  return String(minute).match(/['′]/)
+    ? String(minute)
+    : `${minute}'`;
 }
 
 function renderMatchDetail(index) {
   const match = getMatches()[index];
   if (!match) return;
 
-  const opponent = escapeHTML(value(match, ["opponentName","opponent","opponentClubName"], "Opponent"));
+  const opponent = escapeHTML(value(
+    match,
+    ["opponentName","opponent","opponentClubName"],
+    "Opponent"
+  ));
+
   const goals = escapeHTML(value(match, ["goals"], "?"));
   const against = escapeHTML(value(match, ["goalsAgainst"], "?"));
+
   const result = String(match.result || "Match").toUpperCase();
-  const type = escapeHTML((match._type || match.matchType || "Match").replace("Match",""));
+
+  const type = escapeHTML(
+    (match._type || match.matchType || "Match").replace("Match","")
+  );
+
   const date = escapeHTML(matchDate(match));
+
+  const contributions = getMatchContributions(match);
   const events = getMatchEvents(match);
 
+  /*
+    If EA provides actual goal events, display them.
+    Otherwise use the separate match player statistics.
+  */
   const eventRows = events.map(event => {
     const scorer = escapeHTML(value(event, [
-      "playerName","playername","name","username","gamertag","scorer"
+      "playerName",
+      "playername",
+      "name",
+      "username",
+      "gamertag",
+      "scorer"
     ], "Unknown scorer"));
 
     const assist = value(event, [
-      "assistName","assisterName","assistPlayerName","assist","assister"
+      "assistName",
+      "assisterName",
+      "assistPlayerName",
+      "assist",
+      "assister"
     ], "");
 
     const assistText = assist && typeof assist === "string"
@@ -304,6 +454,35 @@ function renderMatchDetail(index) {
       </div>`;
   }).join("");
 
+  const contributionHTML = `
+    <div class="contribution-grid">
+      <div class="contribution-card">
+        <h3>⚽ Goalscorers</h3>
+        ${contributionRows(
+          contributions.goals,
+          "No goalscorer statistics returned for this match."
+        )}
+      </div>
+
+      <div class="contribution-card">
+        <h3>🎯 Assists</h3>
+        ${contributionRows(
+          contributions.assists,
+          "No assist statistics returned for this match."
+        )}
+      </div>
+    </div>`;
+
+  const statsNote = contributions.recordsFound
+    ? `<div class="detail-note" style="margin-top:13px">
+        Player contributions are matched to this specific match using its EA match ID.
+        EA has not supplied individual scoring minutes in these records.
+      </div>`
+    : `<div class="detail-note" style="margin-top:13px">
+        No player statistics could be matched to this match yet.
+        The final score is available, but EA has not returned matching player records.
+      </div>`;
+
   $("matchDetailContent").innerHTML = `
     <div class="card">
       <div class="match-detail-head">
@@ -313,6 +492,7 @@ function renderMatchDetail(index) {
         </div>
         <span class="pill">${escapeHTML(result)}</span>
       </div>
+
       <div class="match-score-large">${goals} – ${against}</div>
       <div class="muted">Final score</div>
     </div>
@@ -321,10 +501,9 @@ function renderMatchDetail(index) {
       <h3>Goals & assists</h3>
       ${eventRows
         ? `<div class="event-list">${eventRows}</div>`
-        : `<div class="detail-note">
-            EA's match list currently provides the final score, but no individual goal events or scoring minutes for this match. Scorers, minutes and assists will appear here if EA supplies those details through the match data.
-          </div>`
+        : contributionHTML
       }
+      ${statsNote}
     </div>`;
 
   showPage("matchDetail", "matches");
@@ -389,7 +568,10 @@ function renderOverview() {
 
 function renderMatches() {
   const matches = getMatches();
-  const wins = matches.filter(m=>String(m.result).toLowerCase()==="win").length;
+
+  const wins = matches.filter(m =>
+    String(m.result).toLowerCase()==="win"
+  ).length;
 
   $("matchSummary").innerHTML = `
     <div class="card">
@@ -415,7 +597,11 @@ function renderSquad() {
         <strong>${escapeHTML(playerName(p))}</strong>
         <span class="muted">
           Preferred Position:
-          ${escapeHTML(value(p,["position","proPosition","preferredPosition"],"Position unavailable"))}
+          ${escapeHTML(value(
+            p,
+            ["position","proPosition","preferredPosition"],
+            "Position unavailable"
+          ))}
         </span>
       </div>`).join("")
     : '<div class="empty">EA returned no squad data.</div>';
@@ -499,13 +685,17 @@ function renderLineup() {
       <div class="muted">${pos}</div>
       <select class="lineup-player" data-slot="${i}">
         <option value="">Select player</option>
-        ${members.map(p => `<option>${escapeHTML(playerName(p))}</option>`).join("")}
+        ${members.map(p => `
+          <option>${escapeHTML(playerName(p))}</option>
+        `).join("")}
       </select>
     </div>`).join("");
 }
 
 function clearLineup() {
-  document.querySelectorAll(".lineup-player").forEach(s=>s.value="");
+  document.querySelectorAll(".lineup-player").forEach(s => {
+    s.value = "";
+  });
 }
 
 async function loadClub() {
@@ -518,9 +708,13 @@ async function loadClub() {
 
     clubData = await response.json();
 
-    if (clubData.error) throw new Error(clubData.error);
+    if (clubData.error) {
+      throw new Error(clubData.error);
+    }
 
-    members = Array.isArray(clubData.members) ? clubData.members : [];
+    members = Array.isArray(clubData.members)
+      ? clubData.members
+      : [];
 
     renderOverview();
     renderMatches();
@@ -528,7 +722,9 @@ async function loadClub() {
     renderPlayers();
     renderLineup();
 
-    $("status").textContent = "● Connected · Del Mango CF · Live EA data";
+    $("status").textContent =
+      "● Connected · Del Mango CF · Live EA data";
+
     $("status").style.color = "var(--green)";
 
   } catch (error) {
@@ -560,17 +756,21 @@ $("formation").addEventListener("change", () => {
   };
 
   const slots = positions[$("formation").value];
-  const old = [...document.querySelectorAll(".lineup-player")].map(s=>s.value);
 
-  $("lineupSlots").innerHTML = slots.map((pos,i)=>`
+  const old = [
+    ...document.querySelectorAll(".lineup-player")
+  ].map(s => s.value);
+
+  $("lineupSlots").innerHTML = slots.map((pos,i) => `
     <div class="card">
       <div class="muted">${pos}</div>
       <select class="lineup-player" data-slot="${i}">
         <option value="">Select player</option>
-        ${members.map(p=>`
+        ${members.map(p => `
           <option ${old[i]===playerName(p)?"selected":""}>
             ${escapeHTML(playerName(p))}
-          </option>`).join("")}
+          </option>
+        `).join("")}
       </select>
     </div>`).join("");
 });
