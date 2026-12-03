@@ -5,8 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Del Mango CF | Club Hub</title>
+
 <style>
-:root {
+:root{
   --bg:#080d0b;--panel:#111a15;--panel2:#17231b;
   --green:#9bea54;--text:#f2f5ef;--muted:#91a094;
   --border:#26352a;--red:#ff6969;--yellow:#f4cf67;
@@ -56,24 +57,76 @@ tr:last-child td{border-bottom:0}
 .contribution-count{color:var(--green);font-weight:bold;white-space:nowrap}
 .win{color:var(--green)}.loss{color:var(--red)}.draw{color:var(--yellow)}
 .pill{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted);font-size:11px}
-input,select{background:#0b120d;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%}
+input,select,textarea{background:#0b120d;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%;font:inherit}
+input,select{width:100%}
 button.action{background:var(--green);color:#10170d;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .playergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .player{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:15px}
 .player strong{display:block;margin-bottom:7px}
 .empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
 #status{color:var(--muted);font-size:12px;margin-top:12px}
 footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.contract-status{padding:15px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;margin-top:15px}
+.contract-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;margin-top:10px}
+.contract-entry strong{display:block;margin-bottom:5px}
+.small-note{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* Tactics pitch */
+.pitch-wrap{background:#101a13;border:1px solid var(--border);border-radius:12px;padding:14px}
+.pitch{
+  position:relative;width:100%;max-width:760px;margin:auto;
+  aspect-ratio:1.35/1;background:#245b35;border:3px solid #d5e4d1;
+  overflow:hidden;border-radius:5px;touch-action:none;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%);
+}
+.pitch-line{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
+.pitch-half{left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.7)}
+.pitch-circle{width:23%;aspect-ratio:1;border-radius:50%;left:38.5%;top:38.5%}
+.pitch-box-top{width:58%;height:17%;left:21%;top:0;border-top:0}
+.pitch-box-bottom{width:58%;height:17%;left:21%;bottom:0;border-bottom:0}
+.pitch-small-top{width:28%;height:7%;left:36%;top:0;border-top:0}
+.pitch-small-bottom{width:28%;height:7%;left:36%;bottom:0;border-bottom:0}
+.tactic-player{
+  position:absolute;width:37px;height:37px;border-radius:50%;
+  background:var(--green);color:#10200c;border:2px solid white;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;font-size:13px;cursor:grab;z-index:3;
+  transform:translate(-50%,-50%);user-select:none;touch-action:none;
+}
+.tactic-player:active{cursor:grabbing;z-index:5;transform:translate(-50%,-50%) scale(1.12)}
+.tactic-help{font-size:12px;color:var(--muted);margin:12px 0 0}
+.tactic-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tactic-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
+
+/* Corner diagrams */
+.corner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.corner-tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);padding:9px 13px;border-radius:7px;cursor:pointer}
+.corner-tabs button.active{color:var(--green);border-color:var(--green)}
+.corner-diagram{position:relative;max-width:550px;width:100%;aspect-ratio:1.5/1;background:#245b35;border:2px solid #d5e4d1;border-radius:5px;margin:10px auto;overflow:hidden}
+.corner-box{position:absolute;left:25%;top:0;width:50%;height:43%;border:2px solid rgba(255,255,255,.75);border-top:0}
+.corner-goal{position:absolute;left:40%;top:0;width:20%;height:7%;border:2px solid white;border-top:0}
+.corner-dot{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--green);color:#10200c;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;transform:translate(-50%,-50%)}
+.corner-ball{background:white;color:#111}
+.corner-explain{max-width:650px;margin:15px auto;color:var(--muted);font-size:13px;line-height:1.7}
+.setpiece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.setpiece{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px}
+.setpiece strong{display:block;margin-bottom:7px;color:var(--green)}
 @media(max-width:600px){
   h1{font-size:27px}
   main{padding:20px 4%}
   .result{padding:13px}
   .score{font-size:17px}
+  .tactic-player{width:31px;height:31px}
+  .contract-entry{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="brand">NORTH EUROPE · PRO CLUBS</div>
   <h1>DEL MANGO <span class="green">CF</span></h1>
@@ -87,6 +140,8 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <button data-page="squad">Squad</button>
   <button data-page="players">Player Stats</button>
   <button data-page="lineups">Lineups</button>
+  <button data-page="tactics">Tactics</button>
+  <button data-page="contracts">Contracts</button>
 </nav>
 
 <main>
@@ -122,13 +177,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <div class="tablewrap">
     <table>
       <thead>
-        <tr>
-          <th>Player</th>
-          <th>Games</th>
-          <th>Goals</th>
-          <th>Assists</th>
-          <th>Rating</th>
-        </tr>
+        <tr><th>Player</th><th>Games</th><th>Goals</th><th>Assists</th><th>Rating</th></tr>
       </thead>
       <tbody id="playerStats"></tbody>
     </table>
@@ -140,7 +189,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <div class="card" style="margin-bottom:15px">
     <h3>Starting XI</h3>
     <p class="muted">Choose players from the club squad to build your lineup. Your selections are temporary and are not submitted to EA.</p>
-    <label class="muted">Formation</label><br>
+    <label class="muted">Formation</label>
     <select id="formation">
       <option>4-3-3</option>
       <option>4-2-3-1</option>
@@ -149,8 +198,95 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
       <option>4-1-2-1-2</option>
     </select>
     <div id="lineupSlots" class="grid" style="margin-top:18px"></div>
-    <button class="action" onclick="clearLineup()">Clear lineup</button>
+    <button class="action" id="clearLineup" type="button">Clear lineup</button>
   </div>
+</section>
+
+<section class="page" id="tactics">
+  <h2>Team Tactics</h2>
+  <div class="card section">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <h3 style="margin-bottom:5px">Starting Formation · 3-5-2</h3>
+        <div class="muted">Drag the numbered players to move them around the pitch.</div>
+      </div>
+      <span class="pill">11 players</span>
+    </div>
+
+    <div class="pitch-wrap">
+      <div class="pitch" id="tacticsPitch">
+        <div class="pitch-line pitch-half"></div>
+        <div class="pitch-line pitch-circle"></div>
+        <div class="pitch-line pitch-box-top"></div>
+        <div class="pitch-line pitch-box-bottom"></div>
+        <div class="pitch-line pitch-small-top"></div>
+        <div class="pitch-line pitch-small-bottom"></div>
+      </div>
+      <div class="tactic-help">Numbers only — no player names. Drag a circle to change its position. Your setup is saved in this browser.</div>
+      <div class="tactic-controls">
+        <button class="action" id="resetTactics" type="button">Reset 3-5-2</button>
+      </div>
+      <div class="tactic-legend">
+        <span>1 = Goalkeeper</span><span>2–4 = Defenders</span>
+        <span>5–9 = Midfielders</span><span>10–11 = Strikers</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h3>Set Piece Takers</h3>
+    <div class="setpiece-grid">
+      <div class="setpiece"><strong>Penalties</strong><span>Winner takes</span></div>
+      <div class="setpiece"><strong>Left Free Kick</strong><span>Ivan</span></div>
+      <div class="setpiece"><strong>Right Free Kick</strong><span>Ivan / Anthony</span></div>
+      <div class="setpiece"><strong>Left Corner</strong><span>Anthony</span></div>
+      <div class="setpiece"><strong>Right Corner</strong><span>Noah</span></div>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h3>Corner Routines</h3>
+    <div class="corner-tabs">
+      <button class="active" data-corner="normal">Normal Corner</button>
+      <button data-corner="short">Short Corner</button>
+    </div>
+    <div id="cornerRoutine"></div>
+  </div>
+</section>
+
+<section class="page" id="contracts">
+  <h2>Player Contracts</h2>
+  <div class="card">
+    <h3>Commit to Del Mango CF</h3>
+    <p class="muted">Enter your name and how many games you are committing to play.</p>
+
+    <form id="contractForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="contractName">Player name</label>
+          <input id="contractName" name="name" type="text" maxlength="40" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="contractGames">Games committed</label>
+          <input id="contractGames" name="games" type="number" min="1" max="100" placeholder="Number of games" required>
+        </div>
+      </div>
+      <button class="action" type="submit" style="margin-top:16px">Submit Contract</button>
+    </form>
+
+    <div id="contractMessage" class="contract-status" style="display:none"></div>
+  </div>
+
+  <div class="section">
+    <h3>Contract Submitted on This Device</h3>
+    <div id="contractList"></div>
+  </div>
+
+  <p class="small-note">
+    One submission is allowed per browser profile. This is stored on the device using browser storage.
+    It is not a shared club-wide database: other devices will have their own separate submissions.
+    Clearing browser site data or using another browser can reset this limit.
+  </p>
 </section>
 
 </main>
@@ -180,22 +316,13 @@ function number(obj, keys) {
 
 function playerName(p) {
   return value(p, [
-    "playername",
-    "playerName",
-    "name",
-    "username",
-    "gamertag",
-    "userName"
+    "playername","playerName","name","username","gamertag","userName"
   ], "Unknown player");
 }
 
 function escapeHTML(input) {
   return String(input ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
 
@@ -219,49 +346,25 @@ function getMatches() {
 function matchDate(m) {
   if (!m.timestamp) return "Date unavailable";
   const parsed = new Date(m.timestamp);
-  return Number.isNaN(parsed.getTime())
-    ? "Date unavailable"
-    : parsed.toLocaleString();
+  return Number.isNaN(parsed.getTime()) ? "Date unavailable" : parsed.toLocaleString();
 }
 
-/*
-  Gets player statistics belonging to one specific match.
-
-  EA returns match results and match player statistics separately.
-  We connect them through matchId and match type.
-*/
 function getMatchPlayerStats(match) {
   const allMatchPlayers = clubData?.matchPlayers || {};
   const playersForType = allMatchPlayers[match._type] || [];
-
   if (!Array.isArray(playersForType)) return [];
 
-  const matchId = String(
-    match.matchId ?? match.matchID ?? match.id ?? ""
-  );
-
+  const matchId = String(match.matchId ?? match.matchID ?? match.id ?? "");
   if (!matchId) return [];
 
   return playersForType.filter(player => {
-    const playerMatchId = String(
-      player.matchId ??
-      player.matchID ??
-      player.match_id ??
-      ""
-    );
-
+    const playerMatchId = String(player.matchId ?? player.matchID ?? player.match_id ?? "");
     return playerMatchId === matchId;
   });
 }
 
-/*
-  Builds separate goalscorer and assist lists.
-  It does not invent goal minutes or connect an assist
-  to a particular goal when EA does not provide that detail.
-*/
 function getMatchContributions(match) {
   const records = getMatchPlayerStats(match);
-
   const goals = [];
   const assists = [];
 
@@ -270,67 +373,39 @@ function getMatchContributions(match) {
     const goalCount = Number(player.goals ?? player.goalsScored ?? 0);
     const assistCount = Number(player.assists ?? player.goalAssists ?? 0);
 
-    if (Number.isFinite(goalCount) && goalCount > 0) {
-      goals.push({
-        name,
-        count: goalCount
-      });
-    }
-
-    if (Number.isFinite(assistCount) && assistCount > 0) {
-      assists.push({
-        name,
-        count: assistCount
-      });
-    }
+    if (Number.isFinite(goalCount) && goalCount > 0) goals.push({name,count:goalCount});
+    if (Number.isFinite(assistCount) && assistCount > 0) assists.push({name,count:assistCount});
   });
 
-  goals.sort((a,b) => b.count - a.count);
-  assists.sort((a,b) => b.count - a.count);
-
-  return { goals, assists, recordsFound: records.length };
+  goals.sort((a,b) => b.count-a.count);
+  assists.sort((a,b) => b.count-a.count);
+  return {goals,assists,recordsFound:records.length};
 }
 
 function contributionRows(items, emptyText) {
-  if (!items.length) {
-    return `<div class="muted">${emptyText}</div>`;
-  }
-
+  if (!items.length) return `<div class="muted">${emptyText}</div>`;
   return items.map(item => `
     <div class="contribution-row">
       <strong>${escapeHTML(item.name)}</strong>
       <span class="contribution-count">× ${item.count}</span>
-    </div>
-  `).join("");
+    </div>`).join("");
 }
 
 function matchHTML(m, index) {
-  const opponent = value(
-    m,
-    ["opponentName","opponent","opponentClubName"],
-    "Opponent"
-  );
-
-  const goals = value(m, ["goals"], "?");
-  const against = value(m, ["goalsAgainst"], "?");
-
+  const opponent = value(m,["opponentName","opponent","opponentClubName"],"Opponent");
+  const goals = value(m,["goals"],"?");
+  const against = value(m,["goalsAgainst"],"?");
   const result = m.result || (
     Number(goals)>Number(against) ? "win" :
     Number(goals)<Number(against) ? "loss" : "draw"
   );
-
   const cls = String(result).toLowerCase();
-  const date = m.timestamp
-    ? new Date(m.timestamp).toLocaleDateString()
-    : "Date unavailable";
-
+  const date = m.timestamp ? new Date(m.timestamp).toLocaleDateString() : "Date unavailable";
   const type = (m._type || m.matchType || "Match").replace("Match","");
 
   return `
-    <div class="result match-clickable"
-         data-match-index="${index}"
-         role="button"
-         tabindex="0"
+    <div class="result match-clickable" data-match-index="${index}"
+         role="button" tabindex="0"
          aria-label="View match against ${escapeHTML(opponent)}">
       <div>
         <strong>${escapeHTML(opponent)}</strong>
@@ -342,182 +417,98 @@ function matchHTML(m, index) {
 }
 
 function showPage(pageId, navPage = null) {
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
-
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   $(pageId).classList.add("active");
 
   document.querySelectorAll("nav button").forEach(b => {
-    b.classList.toggle(
-      "active",
-      b.dataset.page === (navPage || pageId)
-    );
+    b.classList.toggle("active", b.dataset.page === (navPage || pageId));
   });
 }
 
 function getMatchEvents(m) {
-  const possible = [
-    m.goalScorers,
-    m.goalscorers,
-    m.scorers,
-    m.goalEvents,
-    m.events,
-    m.matchEvents,
-    m.goals
-  ];
+  const possible = [m.goalScorers,m.goalscorers,m.scorers,m.goalEvents,m.events,m.matchEvents,m.goals];
 
   for (const candidate of possible) {
     if (Array.isArray(candidate)) return candidate;
-
     if (candidate && typeof candidate === "object") {
       const nested = candidate.events || candidate.goals || candidate.scorers;
       if (Array.isArray(nested)) return nested;
     }
   }
-
   return [];
 }
 
 function eventMinute(event) {
-  const minute = value(
-    event,
-    ["minute","matchMinute","time","goalMinute","eventTime"],
-    ""
-  );
-
+  const minute = value(event,["minute","matchMinute","time","goalMinute","eventTime"],"");
   if (minute === "") return "—";
-
-  return String(minute).match(/['′]/)
-    ? String(minute)
-    : `${minute}'`;
+  return String(minute).match(/['′]/) ? String(minute) : `${minute}'`;
 }
 
 function renderMatchDetail(index) {
   const match = getMatches()[index];
   if (!match) return;
 
-  const opponent = escapeHTML(value(
-    match,
-    ["opponentName","opponent","opponentClubName"],
-    "Opponent"
-  ));
-
-  const goals = escapeHTML(value(match, ["goals"], "?"));
-  const against = escapeHTML(value(match, ["goalsAgainst"], "?"));
-
+  const opponent = escapeHTML(value(match,["opponentName","opponent","opponentClubName"],"Opponent"));
+  const goals = escapeHTML(value(match,["goals"],"?"));
+  const against = escapeHTML(value(match,["goalsAgainst"],"?"));
   const result = String(match.result || "Match").toUpperCase();
-
-  const type = escapeHTML(
-    (match._type || match.matchType || "Match").replace("Match","")
-  );
-
+  const type = escapeHTML((match._type || match.matchType || "Match").replace("Match",""));
   const date = escapeHTML(matchDate(match));
-
   const contributions = getMatchContributions(match);
   const events = getMatchEvents(match);
 
-  /*
-    If EA provides actual goal events, display them.
-    Otherwise use the separate match player statistics.
-  */
   const eventRows = events.map(event => {
-    const scorer = escapeHTML(value(event, [
-      "playerName",
-      "playername",
-      "name",
-      "username",
-      "gamertag",
-      "scorer"
-    ], "Unknown scorer"));
-
-    const assist = value(event, [
-      "assistName",
-      "assisterName",
-      "assistPlayerName",
-      "assist",
-      "assister"
-    ], "");
-
+    const scorer = escapeHTML(value(event,["playerName","playername","name","username","gamertag","scorer"],"Unknown scorer"));
+    const assist = value(event,["assistName","assisterName","assistPlayerName","assist","assister"],"");
     const assistText = assist && typeof assist === "string"
-      ? `<div class="event-assist">Assist: ${escapeHTML(assist)}</div>`
-      : "";
+      ? `<div class="event-assist">Assist: ${escapeHTML(assist)}</div>` : "";
 
-    return `
-      <div class="event-row">
-        <span class="event-minute">${escapeHTML(eventMinute(event))}</span>
-        <div style="flex:1">
-          <div class="event-player">${scorer}</div>
-          ${assistText}
-        </div>
-        <span class="pill">GOAL</span>
-      </div>`;
+    return `<div class="event-row">
+      <span class="event-minute">${escapeHTML(eventMinute(event))}</span>
+      <div style="flex:1"><div class="event-player">${scorer}</div>${assistText}</div>
+      <span class="pill">GOAL</span>
+    </div>`;
   }).join("");
 
   const contributionHTML = `
     <div class="contribution-grid">
       <div class="contribution-card">
-        <h3>⚽ Goalscorers</h3>
-        ${contributionRows(
-          contributions.goals,
-          "No goalscorer statistics returned for this match."
-        )}
+        <h3>Goalscorers</h3>
+        ${contributionRows(contributions.goals,"No goalscorer statistics returned for this match.")}
       </div>
-
       <div class="contribution-card">
-        <h3>🎯 Assists</h3>
-        ${contributionRows(
-          contributions.assists,
-          "No assist statistics returned for this match."
-        )}
+        <h3>Assists</h3>
+        ${contributionRows(contributions.assists,"No assist statistics returned for this match.")}
       </div>
     </div>`;
 
   const statsNote = contributions.recordsFound
-    ? `<div class="detail-note" style="margin-top:13px">
-        Player contributions are matched to this specific match using its EA match ID.
-        EA has not supplied individual scoring minutes in these records.
-      </div>`
-    : `<div class="detail-note" style="margin-top:13px">
-        No player statistics could be matched to this match yet.
-        The final score is available, but EA has not returned matching player records.
-      </div>`;
+    ? `<div class="detail-note" style="margin-top:13px">Player contributions are matched to this specific match using its EA match ID. EA has not supplied individual scoring minutes in these records.</div>`
+    : `<div class="detail-note" style="margin-top:13px">No player statistics could be matched to this match yet. The final score is available, but EA has not returned matching player records.</div>`;
 
   $("matchDetailContent").innerHTML = `
     <div class="card">
       <div class="match-detail-head">
-        <div>
-          <div class="muted">${type} · ${date}</div>
-          <h2 style="margin:8px 0 0">Del Mango CF vs ${opponent}</h2>
-        </div>
+        <div><div class="muted">${type} · ${date}</div><h2 style="margin:8px 0 0">Del Mango CF vs ${opponent}</h2></div>
         <span class="pill">${escapeHTML(result)}</span>
       </div>
-
       <div class="match-score-large">${goals} – ${against}</div>
       <div class="muted">Final score</div>
     </div>
-
     <div class="section">
       <h3>Goals & assists</h3>
-      ${eventRows
-        ? `<div class="event-list">${eventRows}</div>`
-        : contributionHTML
-      }
+      ${eventRows ? `<div class="event-list">${eventRows}</div>` : contributionHTML}
       ${statsNote}
     </div>`;
 
-  showPage("matchDetail", "matches");
+  showPage("matchDetail","matches");
 }
 
 function bindMatchClicks(containerId) {
   const container = $(containerId);
-
   container.querySelectorAll("[data-match-index]").forEach(card => {
-    card.addEventListener("click", () => {
-      renderMatchDetail(Number(card.dataset.matchIndex));
-    });
-
-    card.addEventListener("keydown", event => {
+    card.addEventListener("click",() => renderMatchDetail(Number(card.dataset.matchIndex)));
+    card.addEventListener("keydown",event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         renderMatchDetail(Number(card.dataset.matchIndex));
@@ -540,27 +531,19 @@ function renderOverview() {
   const best = value(info,["bestDivision"],"—");
 
   const cards = [
-    ["Games Played",games],
-    ["Wins",wins],
-    ["Draws",draws],
-    ["Losses",losses],
-    ["Goals Scored",goals],
-    ["Goals Against",against],
-    ["Current Division",division],
-    ["Best Division",best]
+    ["Games Played",games],["Wins",wins],["Draws",draws],["Losses",losses],
+    ["Goals Scored",goals],["Goals Against",against],
+    ["Current Division",division],["Best Division",best]
   ];
 
   $("overviewStats").innerHTML = cards.map(([label,val]) =>
-    `<div class="card">
-      <div class="muted">${label}</div>
-      <div class="stat">${val}</div>
-    </div>`
+    `<div class="card"><div class="muted">${label}</div><div class="stat">${escapeHTML(val)}</div></div>`
   ).join("");
 
-  const recent = getMatches().slice(0,5);
-
+  const all = getMatches();
+  const recent = all.slice(0,5);
   $("recentMatches").innerHTML = recent.length
-    ? recent.map((m,i)=>matchHTML(m,i)).join("")
+    ? recent.map(m => matchHTML(m,all.indexOf(m))).join("")
     : '<div class="empty">No recent matches returned by EA.</div>';
 
   bindMatchClicks("recentMatches");
@@ -568,20 +551,11 @@ function renderOverview() {
 
 function renderMatches() {
   const matches = getMatches();
-
-  const wins = matches.filter(m =>
-    String(m.result).toLowerCase()==="win"
-  ).length;
+  const wins = matches.filter(m => String(m.result).toLowerCase()==="win").length;
 
   $("matchSummary").innerHTML = `
-    <div class="card">
-      <div class="muted">Matches Loaded</div>
-      <div class="stat">${matches.length}</div>
-    </div>
-    <div class="card">
-      <div class="muted">Wins in Loaded Matches</div>
-      <div class="stat green">${wins}</div>
-    </div>`;
+    <div class="card"><div class="muted">Matches Loaded</div><div class="stat">${matches.length}</div></div>
+    <div class="card"><div class="muted">Wins in Loaded Matches</div><div class="stat green">${wins}</div></div>`;
 
   $("allMatches").innerHTML = matches.length
     ? matches.map((m,i)=>matchHTML(m,i)).join("")
@@ -595,14 +569,7 @@ function renderSquad() {
     ? members.map(p => `
       <div class="player">
         <strong>${escapeHTML(playerName(p))}</strong>
-        <span class="muted">
-          Preferred Position:
-          ${escapeHTML(value(
-            p,
-            ["position","proPosition","preferredPosition"],
-            "Position unavailable"
-          ))}
-        </span>
+        <span class="muted">Preferred Position: ${escapeHTML(value(p,["position","proPosition","preferredPosition"],"Position unavailable"))}</span>
       </div>`).join("")
     : '<div class="empty">EA returned no squad data.</div>';
 }
@@ -611,52 +578,35 @@ function renderPlayers() {
   renderPlayers.sortKey ??= "goals";
   renderPlayers.sortDirection ??= -1;
 
-  const columns = [
-    ["name", "Player"],
-    ["games", "Games"],
-    ["goals", "Goals"],
-    ["assists", "Assists"],
-    ["rating", "Average Rating"]
-  ];
+  const columns = [["name","Player"],["games","Games"],["goals","Goals"],["assists","Assists"],["rating","Average Rating"]];
 
-  const getStat = (p, key) => {
+  const getStat = (p,key) => {
     const fields = {
-      name: ["playername","playerName","name","username","gamertag","userName"],
-      games: ["gamesPlayed","games","appearances"],
-      goals: ["goals","goalsScored"],
-      assists: ["assists","goalAssists"],
-      rating: ["ratingAve","rating","proRating"]
+      name:["playername","playerName","name","username","gamertag","userName"],
+      games:["gamesPlayed","games","appearances"],
+      goals:["goals","goalsScored"],
+      assists:["assists","goalAssists"],
+      rating:["ratingAve","rating","proRating"]
     };
-
-    return value(p, fields[key], "—");
+    return value(p,fields[key],"—");
   };
 
   const sorted = [...members].sort((a,b) => {
-    const av = getStat(a, renderPlayers.sortKey);
-    const bv = getStat(b, renderPlayers.sortKey);
-
-    const an = Number(av);
-    const bn = Number(bv);
-
-    const comparison = !isNaN(an) && !isNaN(bn)
-      ? an - bn
-      : String(av).localeCompare(String(bv));
-
-    return comparison * renderPlayers.sortDirection;
+    const av = getStat(a,renderPlayers.sortKey);
+    const bv = getStat(b,renderPlayers.sortKey);
+    const an = Number(av), bn = Number(bv);
+    const comparison = !isNaN(an) && !isNaN(bn) ? an-bn : String(av).localeCompare(String(bv));
+    return comparison*renderPlayers.sortDirection;
   });
 
   $("players").querySelector("thead").innerHTML =
     "<tr>" + columns.map(([key,label]) =>
       `<th onclick="renderPlayers.sortBy('${key}')" style="cursor:pointer">
-        ${label} ${renderPlayers.sortKey === key
-          ? (renderPlayers.sortDirection === 1 ? "↑" : "↓")
-          : "↕"}
-      </th>`
-    ).join("") + "</tr>";
+        ${label} ${renderPlayers.sortKey===key ? (renderPlayers.sortDirection===1?"↑":"↓") : "↕"}
+      </th>`).join("") + "</tr>";
 
   $("playerStats").innerHTML = sorted.length
-    ? sorted.map(p => `
-      <tr>
+    ? sorted.map(p => `<tr>
         <td><strong>${escapeHTML(getStat(p,"name"))}</strong></td>
         <td>${escapeHTML(getStat(p,"games"))}</td>
         <td>${escapeHTML(getStat(p,"goals"))}</td>
@@ -667,54 +617,270 @@ function renderPlayers() {
 }
 
 renderPlayers.sortBy = function(key) {
-  if (renderPlayers.sortKey === key) {
-    renderPlayers.sortDirection *= -1;
-  } else {
-    renderPlayers.sortKey = key;
-    renderPlayers.sortDirection = -1;
-  }
-
+  if (renderPlayers.sortKey===key) renderPlayers.sortDirection *= -1;
+  else {renderPlayers.sortKey=key;renderPlayers.sortDirection=-1;}
   renderPlayers();
 };
 
-function renderLineup() {
-  const positions = ["GK","LB","CB","CB","RB","CM","CM","CAM","LW","ST","RW"];
+const formationPositions = {
+  "4-3-3":["GK","LB","CB","CB","RB","CM","CM","CM","LW","ST","RW"],
+  "4-2-3-1":["GK","LB","CB","CB","RB","CDM","CDM","CAM","LW","RW","ST"],
+  "4-4-2":["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"],
+  "3-5-2":["GK","CB","CB","CB","LWB","CM","CM","CM","RWB","ST","ST"],
+  "4-1-2-1-2":["GK","LB","CB","CB","RB","CDM","CM","CM","CAM","ST","ST"]
+};
+
+function renderLineup(keepOld = false) {
+  const positions = formationPositions[$("formation").value] || formationPositions["4-3-3"];
+  const old = keepOld ? [...document.querySelectorAll(".lineup-player")].map(s=>s.value) : [];
 
   $("lineupSlots").innerHTML = positions.map((pos,i) => `
     <div class="card">
       <div class="muted">${pos}</div>
       <select class="lineup-player" data-slot="${i}">
         <option value="">Select player</option>
-        ${members.map(p => `
-          <option>${escapeHTML(playerName(p))}</option>
-        `).join("")}
+        ${members.map(p => {
+          const name = playerName(p);
+          return `<option value="${escapeHTML(name)}" ${old[i]===name?"selected":""}>${escapeHTML(name)}</option>`;
+        }).join("")}
       </select>
     </div>`).join("");
 }
 
 function clearLineup() {
-  document.querySelectorAll(".lineup-player").forEach(s => {
-    s.value = "";
+  document.querySelectorAll(".lineup-player").forEach(s=>s.value="");
+}
+
+/* ---------------- TACTICS BOARD ---------------- */
+
+const DEFAULT_TACTICS = [
+  {x:50,y:91},                 // 1 GK
+  {x:28,y:70},{x:50,y:73},{x:72,y:70}, // 2-4 defenders
+  {x:12,y:49},{x:32,y:48},{x:50,y:43},{x:68,y:48},{x:88,y:49}, // 5-9 midfield
+  {x:39,y:17},{x:61,y:17}      // 10-11 strikers
+];
+
+const TACTICS_KEY = "delMangoTactics";
+
+function getTacticPositions() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TACTICS_KEY));
+    if (Array.isArray(saved) && saved.length===11) return saved;
+  } catch(e) {}
+  return DEFAULT_TACTICS.map(p=>({...p}));
+}
+
+let tacticPositions = getTacticPositions();
+
+function saveTacticPositions() {
+  localStorage.setItem(TACTICS_KEY,JSON.stringify(tacticPositions));
+}
+
+function renderTactics() {
+  const pitch = $("tacticsPitch");
+  pitch.querySelectorAll(".tactic-player").forEach(el=>el.remove());
+
+  tacticPositions.forEach((position,index) => {
+    const player = document.createElement("div");
+    player.className = "tactic-player";
+    player.textContent = String(index+1);
+    player.style.left = position.x + "%";
+    player.style.top = position.y + "%";
+    player.setAttribute("role","button");
+    player.setAttribute("aria-label","Move player number "+(index+1));
+    player.addEventListener("pointerdown",startTacticDrag);
+    pitch.appendChild(player);
   });
 }
+
+let draggingTactic = null;
+
+function startTacticDrag(event) {
+  event.preventDefault();
+  draggingTactic = event.currentTarget;
+  draggingTactic.setPointerCapture(event.pointerId);
+  draggingTactic.addEventListener("pointermove",moveTacticDrag);
+  draggingTactic.addEventListener("pointerup",endTacticDrag,{once:true});
+  draggingTactic.addEventListener("pointercancel",endTacticDrag,{once:true});
+}
+
+function moveTacticDrag(event) {
+  if (!draggingTactic) return;
+  const rect = $("tacticsPitch").getBoundingClientRect();
+  const x = Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
+  const y = Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
+  draggingTactic.style.left = x+"%";
+  draggingTactic.style.top = y+"%";
+}
+
+function endTacticDrag(event) {
+  if (!draggingTactic) return;
+  const index = Number(draggingTactic.textContent)-1;
+  const rect = $("tacticsPitch").getBoundingClientRect();
+  const x = Math.max(4,Math.min(96,((event.clientX-rect.left)/rect.width)*100));
+  const y = Math.max(4,Math.min(96,((event.clientY-rect.top)/rect.height)*100));
+
+  tacticPositions[index] = {x,y};
+  draggingTactic.removeEventListener("pointermove",moveTacticDrag);
+  draggingTactic = null;
+  saveTacticPositions();
+  renderTactics();
+}
+
+function resetTactics() {
+  tacticPositions = DEFAULT_TACTICS.map(p=>({...p}));
+  saveTacticPositions();
+  renderTactics();
+}
+
+/* ---------------- CORNER ROUTINES ---------------- */
+
+let currentCornerRoutine = "normal";
+
+function cornerDiagram(type) {
+  const normal = [
+    {n:"1",x:50,y:55},{n:"2",x:38,y:36},{n:"3",x:61,y:25},
+    {n:"4",x:50,y:18},{n:"5",x:28,y:16},{n:"6",x:72,y:16},
+    {n:"7",x:18,y:55},{n:"8",x:82,y:55}
+  ];
+  const short = [
+    {n:"1",x:50,y:56},{n:"2",x:37,y:45},{n:"3",x:62,y:44},
+    {n:"4",x:49,y:35},{n:"5",x:28,y:26},{n:"6",x:72,y:26},
+    {n:"7",x:18,y:56},{n:"8",x:82,y:56}
+  ];
+  const dots = type==="normal" ? normal : short;
+
+  return `<div class="corner-diagram">
+    <div class="corner-box"></div><div class="corner-goal"></div>
+    ${dots.map(d=>`<div class="corner-dot" style="left:${d.x}%;top:${d.y}%">${d.n}</div>`).join("")}
+    <div class="corner-dot corner-ball" style="left:5%;top:91%">●</div>
+  </div>`;
+}
+
+function renderCornerRoutine(type=currentCornerRoutine) {
+  currentCornerRoutine = type;
+
+  document.querySelectorAll("[data-corner]").forEach(button => {
+    button.classList.toggle("active",button.dataset.corner===type);
+  });
+
+  const isNormal = type==="normal";
+  $("cornerRoutine").innerHTML = `
+    ${cornerDiagram(type)}
+    <div class="corner-explain">
+      ${isNormal ? `
+        <strong class="green">Normal corner setup</strong><br>
+        • Big ST starts in the middle of the box and attacks the main delivery.<br>
+        • Small ST positions himself in front of the big ST, towards the side with more space.<br>
+        • CAM waits around the edge of the box for a second ball.<br>
+        • One CB attacks the back post.<br>
+        • The other CB stays back for defensive cover.<br>
+        • The remaining players stay back or cover the edge of the box.<br>
+        • The winger who is not taking the corner moves into the middle.
+      ` : `
+        <strong class="green">Short corner setup</strong><br>
+        • Big ST, Small ST, one CB and CAM begin around the edge of the box.<br>
+        • Play the short pass and create a better angle for the cross.<br>
+        • When the cross comes, Big ST attacks the middle of the box.<br>
+        • Small ST attacks the space with the better opening.<br>
+        • CB attacks the back post.<br>
+        • CAM joins the attack as a late option.
+      `}
+    </div>`;
+}
+
+document.querySelectorAll("[data-corner]").forEach(button=>{
+  button.addEventListener("click",()=>renderCornerRoutine(button.dataset.corner));
+});
+
+/* ---------------- CONTRACTS: ONE PER BROWSER ---------------- */
+
+const CONTRACT_KEY = "delMangoContractSubmission";
+
+function getDeviceContract() {
+  try {
+    return JSON.parse(localStorage.getItem(CONTRACT_KEY) || "null");
+  } catch(e) {
+    return null;
+  }
+}
+
+function renderContracts() {
+  const contract = getDeviceContract();
+  const form = $("contractForm");
+  const message = $("contractMessage");
+  const list = $("contractList");
+
+  if (contract) {
+    form.style.display = "none";
+    message.style.display = "block";
+    message.innerHTML = `
+      <strong class="green">Contract already submitted on this device.</strong>
+      <div class="muted" style="margin-top:7px">
+        This browser has already used its one submission.
+      </div>`;
+    list.innerHTML = `
+      <div class="contract-entry">
+        <div>
+          <strong>${escapeHTML(contract.name)}</strong>
+          <span class="muted">${escapeHTML(contract.games)} games committed</span>
+        </div>
+        <span class="pill">SUBMITTED</span>
+      </div>`;
+  } else {
+    form.style.display = "block";
+    message.style.display = "none";
+    list.innerHTML = '<div class="empty">No contract submitted from this browser yet.</div>';
+  }
+}
+
+$("contractForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  // Check again at submission time, not just when the page loads.
+  if (getDeviceContract()) {
+    renderContracts();
+    alert("This browser has already submitted a contract.");
+    return;
+  }
+
+  const name = $("contractName").value.trim();
+  const games = Number($("contractGames").value);
+
+  if (!name || !Number.isInteger(games) || games<1 || games>100) {
+    alert("Enter your name and a number of games between 1 and 100.");
+    return;
+  }
+
+  const contract = {
+    name,
+    games,
+    submittedAt:new Date().toISOString()
+  };
+
+  try {
+    // One saved contract record per browser storage area.
+    localStorage.setItem(CONTRACT_KEY,JSON.stringify(contract));
+  } catch(error) {
+    alert("Your browser could not save the contract. Check its storage settings.");
+    return;
+  }
+
+  renderContracts();
+  alert("Contract submitted successfully!");
+});
+
+/* ---------------- DATA LOADING ---------------- */
 
 async function loadClub() {
   try {
     const response = await fetch(`/api/club/${CLUB_ID}`);
-
-    if (!response.ok) {
-      throw new Error("Club API returned " + response.status);
-    }
+    if (!response.ok) throw new Error("Club API returned " + response.status);
 
     clubData = await response.json();
+    if (clubData.error) throw new Error(clubData.error);
 
-    if (clubData.error) {
-      throw new Error(clubData.error);
-    }
-
-    members = Array.isArray(clubData.members)
-      ? clubData.members
-      : [];
+    members = Array.isArray(clubData.members) ? clubData.members : [];
 
     renderOverview();
     renderMatches();
@@ -722,59 +888,33 @@ async function loadClub() {
     renderPlayers();
     renderLineup();
 
-    $("status").textContent =
-      "● Connected · Del Mango CF · Live EA data";
-
+    $("status").textContent = "● Connected · Del Mango CF · Live EA data";
     $("status").style.color = "var(--green)";
-
-  } catch (error) {
+  } catch(error) {
     $("status").textContent = "Connection error: " + error.message;
     $("status").style.color = "var(--red)";
-
     $("overviewStats").innerHTML =
       '<div class="empty">Could not load club data. Refresh the page to try again.</div>';
   }
 }
 
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
+/* ---------------- NAVIGATION & BUTTONS ---------------- */
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
     showPage(button.dataset.page);
   });
 });
 
-$("backToMatches").addEventListener("click", () => {
-  showPage("matches");
-});
+$("backToMatches").addEventListener("click",()=>showPage("matches"));
 
-$("formation").addEventListener("change", () => {
-  const positions = {
-    "4-3-3":["GK","LB","CB","CB","RB","CM","CM","CM","LW","ST","RW"],
-    "4-2-3-1":["GK","LB","CB","CB","RB","CDM","CDM","CAM","LW","RW","ST"],
-    "4-4-2":["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"],
-    "3-5-2":["GK","CB","CB","CB","LWB","CM","CM","CM","RWB","ST","ST"],
-    "4-1-2-1-2":["GK","LB","CB","CB","RB","CDM","CM","CM","CAM","ST","ST"]
-  };
+$("formation").addEventListener("change",()=>renderLineup(true));
+$("clearLineup").addEventListener("click",clearLineup);
+$("resetTactics").addEventListener("click",resetTactics);
 
-  const slots = positions[$("formation").value];
-
-  const old = [
-    ...document.querySelectorAll(".lineup-player")
-  ].map(s => s.value);
-
-  $("lineupSlots").innerHTML = slots.map((pos,i) => `
-    <div class="card">
-      <div class="muted">${pos}</div>
-      <select class="lineup-player" data-slot="${i}">
-        <option value="">Select player</option>
-        ${members.map(p => `
-          <option ${old[i]===playerName(p)?"selected":""}>
-            ${escapeHTML(playerName(p))}
-          </option>
-        `).join("")}
-      </select>
-    </div>`).join("");
-});
-
+renderTactics();
+renderCornerRoutine("normal");
+renderContracts();
 loadClub();
 </script>
 </body>
