@@ -81,7 +81,7 @@ def club_data(club_id):
                 club_id,
                 match_type=match_type,
                 count=10,
-                output="raw"
+                output="records"
             )
 
         return jsonify({
