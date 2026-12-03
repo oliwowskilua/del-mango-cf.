@@ -1,1 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del Mango CF | Clubhouse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10110e;color:#f5f5ed;font-family:Arial,sans-serif}
+header{padding:28px 6%;background:#191c13;border-bottom:1px solid #39412b}
+.logo{color:#c6ed62;font-weight:900;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(34px,7vw,65px);margin:12px 0 5px}
+h1 span{color:#c6ed62}
+.sub{color:#a7ad9a}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.panel{background:#1b1e17;border:1px solid #343a2b;border-radius:14px;padding:20px;margin-bottom:20px}
+h2{font-size:19px;margin-top:0}
+input,select,button{padding:13px;border-radius:8px;border:1px solid #414936;background:#10120e;color:white;font-size:15px}
+input{width:100%;margin:8px 0}
+button{background:#c6ed62;color:#111;font-weight:bold;border:0;cursor:pointer}
+button:disabled{opacity:.5}
+.controls{display:grid;grid-template-columns:1fr auto;gap:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#24291d;border-radius:10px;padding:15px}
+.stat small{color:#aeb69f}
+.stat strong{display:block;font-size:25px;margin-top:8px;color:#c6ed62}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #343a2b}
+th{color:#c6ed62}
+.muted{color:#aeb69f}
+.result{padding:12px;border:1px solid #3b4430;border-radius:8px;margin:8px 0;cursor:pointer}
+.result:hover{background:#292f20}
+#error{color:#ff9c86}
+#content{display:none}
+footer{text-align:center;color:#818875;padding:30px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}table{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NORTH EUROPE · PC & PS5</div>
+ <h1>DEL MANGO <span>CF</span></h1>
+ <div class="sub">The official club clubhouse</div>
+</header>
+<main>
+ <section class="panel">
+  <h2>Find your EA club</h2>
+  <div class="controls">
+   <input id="clubName" value="Del Mango CF" placeholder="Enter club name">
+   <button id="searchBtn" onclick="searchClub()">SEARCH CLUB</button>
+  </div>
+  <p class="muted">Search EA Clubs data to load your club dashboard.</p>
+  <div id="searchResults"></div>
+  <p id="error"></p>
+ </section>
 
+ <section id="content">
+  <div class="panel">
+   <h2 id="clubTitle">Club overview</h2>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="panel">
+   <h2>Recent matches</h2>
+   <div id="matches" class="muted">No match data loaded.</div>
+  </div>
+  <div class="panel">
+   <h2>Club members</h2>
+   <div style="overflow-x:auto">
+    <table><thead><tr><th>Player</th><th>Apps</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead>
+    <tbody id="members"></tbody></table>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>DEL MANGO CF · NORTH EUROPE</footer>
+<script>
+const $=id=>document.getElementById(id);
+function val(obj,keys){
+ for(const key of keys){
+  if(obj && obj[key]!==undefined && obj[key]!==null) return obj[key];
+ }
+ return "—";
+}
+async function searchClub(){
+ const name=$("clubName").value.trim();
+ $("error").textContent="";
+ $("searchResults").innerHTML="Searching EA...";
+ $("searchBtn").disabled=true;
+ try{
+  const r=await fetch("/api/search?name="+encodeURIComponent(name));
+  const data=await r.json();
+  if(!r.ok) throw new Error(data.error||"Search failed");
+  const clubs=data.clubs||[];
+  if(!clubs.length){
+   $("searchResults").textContent="No clubs found. Check the name and try again.";
+   return;
+  }
+  $("searchResults").innerHTML="";
+  clubs.forEach(club=>{
+   const id=club.clubId||club.clubID||club.id||club.club_id;
+   const name=club.name||club.clubName||club.club_name||"EA Club";
+   const item=document.createElement("div");
+   item.className="result";
+   item.textContent=name+"  ·  Club ID: "+(id||"Unavailable");
+   if(id)item.onclick=()=>loadClub(id,name);
+   $("searchResults").appendChild(item);
+  });
+ }catch(e){$("searchResults").textContent="Could not search EA right now."; $("error").textContent=e.message;}
+ finally{$("searchBtn").disabled=false;}
+}
+async function loadClub(id,name){
+ $("error").textContent="";
+ $("content").style.display="block";
+ $("clubTitle").textContent=name+" · Loading...";
+ $("stats").innerHTML="Loading club statistics...";
+ $("members").innerHTML="";
+ $("matches").textContent="Loading matches...";
+ try{
+  const r=await fetch("/api/club/"+encodeURIComponent(id));
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Could not load club");
+  const overall=d.overall||{};
+  $("clubTitle").textContent=(d.info.name||name)+" · Club overview";
+  const values=[
+   ["Wins",val(overall,["wins","gamesWon"])],
+   ["Losses",val(overall,["losses","gamesLost"])],
+   ["Draws",val(overall,["ties","draws","gamesDrawn"])],
+   ["Goals",val(overall,["goals","goalsFor"])]
+  ];
+  $("stats").innerHTML=values.map(x=>'<div class="stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
+  const members=d.members||[];
+  $("members").innerHTML=members.length?members.map(p=>{
+   const n=val(p,["gamertag","playerName","name","username"]);
+   return "<tr><td>"+n+"</td><td>"+val(p,["gamesPlayed","appearances"])+"</td><td>"+val(p,["goals"])+"</td><td>"+val(p,["assists"])+"</td><td>"+val(p,["rating","averageRating"])+"</td></tr>";
+  }).join(""):'<tr><td colspan="5">No member statistics returned by EA.</td></tr>';
+  let all=[];
+  for(const [type,list] of Object.entries(d.matches||{})){
+   if(Array.isArray(list))all=all.concat(list.map(m=>({...m,_type:type})));
+  }
+  $("matches").innerHTML=all.length?all.map(m=>{
+   const score=val(m,["score","matchScore"]);
+   const date=val(m,["timestamp","date","gameDate"]);
+   const opponent=val(m,["opponentName","opponent","opponentClubName"]);
+   return '<div class="result"><b>'+opponent+'</b><br><span class="muted">Score: '+score+' · '+date+'</span></div>';
+  }).join(""):"No recent matches returned by EA.";
+ }catch(e){
+  $("error").textContent=e.message;
+  $("stats").textContent="Could not load statistics.";
+  $("matches").textContent="Match data unavailable.";
+ }
+}
+</script>
+</body>
+</html>
