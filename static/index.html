@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Del Mango CF | Official Club Hub</title>
-  
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Del Mango CF | Official Club Hub">
 <meta property="og:description" content="Competitive Pro Clubs team · North Europe · PC & PS5. Follow our results, squad, statistics and tactics.">
@@ -13,45 +13,25 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+
 <style>
 :root{
-  --bg:#090a09;
-  --panel:#151512;
-  --panel2:#201d16;
-  --orange:#ffb84d;
-  --gold:#c99545;
-  --text:#f5f2eb;
-  --muted:#aaa397;
-  --border:#393125;
-  --red:#ff6969;
-  --green:#9bea54;
-  --yellow:#f4cf67;
+  --bg:#090a09;--panel:#151512;--panel2:#201d16;
+  --orange:#ffb84d;--gold:#c99545;--text:#f5f2eb;
+  --muted:#aaa397;--border:#393125;--red:#ff6969;
+  --green:#9bea54;--yellow:#f4cf67;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{
-  padding:24px 6%;
-  background:linear-gradient(120deg,#241b0e,#0c0c0a);
-  border-bottom:1px solid var(--border)
-}
+header{padding:24px 6%;background:linear-gradient(120deg,#241b0e,#0c0c0a);border-bottom:1px solid var(--border)}
 .header-inner{display:flex;align-items:center;gap:20px}
-.logo{
-  width:90px;height:90px;object-fit:contain;
-  filter:drop-shadow(0 0 12px rgba(255,184,77,.15))
-}
+.logo{width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,184,77,.15))}
 .brand{color:var(--orange);font-size:12px;font-weight:bold;letter-spacing:3px}
 h1{font-size:34px;margin:9px 0}
 .sub{color:var(--muted);font-size:13px}
 #status{color:var(--muted);font-size:12px;margin-top:12px}
-nav{
-  display:flex;gap:8px;padding:14px 6%;overflow-x:auto;
-  border-bottom:1px solid var(--border);background:#100f0c
-}
-nav button{
-  background:transparent;color:var(--muted);border:1px solid transparent;
-  padding:12px 16px;border-radius:8px;cursor:pointer;
-  white-space:nowrap;font-weight:bold
-}
+nav{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;border-bottom:1px solid var(--border);background:#100f0c}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:bold}
 nav button.active{background:var(--panel2);border-color:var(--gold);color:var(--orange)}
 main{padding:25px 6%;max-width:1400px;margin:auto}
 .page{display:none}.page.active{display:block}
@@ -68,11 +48,7 @@ table{width:100%;border-collapse:collapse;min-width:500px}
 th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--muted);font-size:11px;text-transform:uppercase}
 tr:last-child td{border-bottom:0}
-.result{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:17px;background:var(--panel);border:1px solid var(--border);
-  border-radius:10px;margin-bottom:10px
-}
+.result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
 .score{font-size:20px;font-weight:bold;white-space:nowrap}
 .result.match-clickable{cursor:pointer;transition:.15s}
 .result.match-clickable:hover{border-color:var(--orange);transform:translateY(-1px)}
@@ -109,15 +85,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .contract-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;margin-top:10px}
 .contract-entry strong{display:block;margin-bottom:5px}
 .small-note{font-size:11px;color:var(--muted);line-height:1.5}
-
-/* Homepage */
-.hero{
-  position:relative;overflow:hidden;
-  background:linear-gradient(110deg,#282014,#17130d 65%,#0d0d0b);
-  border:1px solid var(--gold);border-radius:16px;
-  padding:30px;margin-bottom:25px;
-  display:flex;align-items:center;justify-content:space-between;gap:25px
-}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#282014,#17130d 65%,#0d0d0b);border:1px solid var(--gold);border-radius:16px;padding:30px;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .hero-content{max-width:650px}
 .hero-tag{color:var(--orange);font-size:11px;font-weight:bold;letter-spacing:3px}
 .hero h2{font-size:clamp(28px,5vw,45px);margin:12px 0}
@@ -130,15 +98,8 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .info-card span{font-size:13px;color:var(--muted);line-height:1.5}
 .home-heading{display:flex;align-items:center;gap:12px;margin:28px 0 14px}
 .home-heading:after{content:"";height:1px;background:var(--border);flex:1}
-
-/* Tactics pitch */
 .pitch-wrap{background:#101a13;border:1px solid var(--border);border-radius:12px;padding:14px}
-.pitch{
-  position:relative;width:100%;max-width:760px;margin:auto;
-  aspect-ratio:1.35/1;background:#245b35;border:3px solid #d5e4d1;
-  overflow:hidden;border-radius:5px;touch-action:none;
-  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%)
-}
+.pitch{position:relative;width:100%;max-width:760px;margin:auto;aspect-ratio:1.35/1;background:#245b35;border:3px solid #d5e4d1;overflow:hidden;border-radius:5px;touch-action:none;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%)}
 .pitch-line{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
 .pitch-half{left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.7)}
 .pitch-circle{width:23%;aspect-ratio:1;border-radius:50%;left:38.5%;top:38.5%}
@@ -146,19 +107,11 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .pitch-box-bottom{width:58%;height:17%;left:21%;bottom:0;border-bottom:0}
 .pitch-small-top{width:28%;height:7%;left:36%;top:0;border-top:0}
 .pitch-small-bottom{width:28%;height:7%;left:36%;bottom:0;border-bottom:0}
-.tactic-player{
-  position:absolute;width:37px;height:37px;border-radius:50%;
-  background:var(--orange);color:#171108;border:2px solid white;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;font-size:13px;cursor:grab;z-index:3;
-  transform:translate(-50%,-50%);user-select:none;touch-action:none
-}
+.tactic-player{position:absolute;width:37px;height:37px;border-radius:50%;background:var(--orange);color:#171108;border:2px solid white;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;cursor:grab;z-index:3;transform:translate(-50%,-50%);user-select:none;touch-action:none}
 .tactic-player:active{cursor:grabbing;z-index:5;transform:translate(-50%,-50%) scale(1.12)}
 .tactic-help{font-size:12px;color:var(--muted);margin:12px 0 0}
 .tactic-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .tactic-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
-
-/* Corner diagrams */
 .corner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .corner-tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);padding:9px 13px;border-radius:7px;cursor:pointer}
 .corner-tabs button.active{color:var(--orange);border-color:var(--orange)}
@@ -172,14 +125,11 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .setpiece{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px}
 .setpiece strong{display:block;margin-bottom:7px;color:var(--orange)}
 @media(max-width:600px){
-  h1{font-size:27px}
-  main{padding:20px 4%}
-  .result{padding:13px}
-  .score{font-size:17px}
+  h1{font-size:27px}main{padding:20px 4%}
+  .result{padding:13px}.score{font-size:17px}
   .tactic-player{width:31px;height:31px}
   .contract-entry{align-items:flex-start;flex-direction:column}
-  .hero{padding:22px}
-  .hero-logo{width:95px;height:95px}
+  .hero{padding:22px}.hero-logo{width:95px;height:95px}
   .logo{width:65px;height:65px}
 }
 </style>
@@ -216,11 +166,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
       <div class="hero-tag">EST. 2026 · NORTH EUROPE</div>
       <h2>WELCOME TO <span class="green">DEL MANGO CF</span></h2>
       <div class="hero-line"></div>
-      <p>
-        A competitive Pro Clubs team built around teamwork, ambition and winning.
-        Follow our results, track player performances and keep up with everything
-        happening inside the club.
-      </p>
+      <p>A competitive Pro Clubs team built around teamwork, ambition and winning. Follow our results, track player performances and keep up with everything happening inside the club.</p>
       <span class="pill">COMPETITIVE PRO CLUBS</span>
     </div>
     <img class="hero-logo" src="/static/del-mango-logo.png" alt="Del Mango CF crest">
@@ -343,7 +289,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   <h2>Player Contracts</h2>
   <div class="card">
     <h3>Commit to Del Mango CF</h3>
-    <p class="muted">Enter your name and how many games you are committing to play.</p>
+    <p class="muted">Enter your name and how many games you are committing to play. Everyone in the club can see submitted contracts.</p>
     <form id="contractForm">
       <div class="form-grid">
         <div class="field">
@@ -355,19 +301,17 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
           <input id="contractGames" name="games" type="number" min="1" max="100" placeholder="Number of games" required>
         </div>
       </div>
-      <button class="action" type="submit" style="margin-top:16px">Submit Contract</button>
+      <button class="action" id="contractSubmit" type="submit" style="margin-top:16px">Submit Contract</button>
     </form>
     <div id="contractMessage" class="contract-status" style="display:none"></div>
   </div>
+
   <div class="section">
-    <h3>Contract Submitted on This Device</h3>
-    <div id="contractList"></div>
+    <h3>Club Contracts</h3>
+    <div class="muted" id="contractCount" style="margin-bottom:10px">Loading contracts...</div>
+    <div id="contractList"><div class="empty">Loading club contracts...</div></div>
   </div>
-  <p class="small-note">
-    One submission is allowed per browser profile. This is stored on the device using browser storage.
-    It is not a shared club-wide database: other devices will have their own separate submissions.
-    Clearing browser site data or using another browser can reset this limit.
-  </p>
+  <p class="small-note">Contracts are shared through the Del Mango CF server. All visitors can view submitted contracts from their own devices.</p>
 </section>
 
 </main>
@@ -376,8 +320,15 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 
 <script>
 const CLUB_ID = "2450330";
+const EA_REFRESH_MS = 60000;
+const CONTRACT_REFRESH_MS = 60000;
+
 let clubData = null;
 let members = [];
+let clubRefreshInProgress = false;
+let contractRefreshInProgress = false;
+let contractSubmitting = false;
+let activeMatchDetailId = null;
 
 const $ = id => document.getElementById(id);
 
@@ -499,6 +450,8 @@ function eventMinute(event){
 function renderMatchDetail(index){
   const match=getMatches()[index];
   if(!match)return;
+
+  activeMatchDetailId=String(match.matchId??match.matchID??match.id??"");
   const opponent=escapeHTML(value(match,["opponentName","opponent","opponentClubName"],"Opponent"));
   const goals=escapeHTML(value(match,["goals"],"?"));
   const against=escapeHTML(value(match,["goalsAgainst"],"?"));
@@ -812,99 +765,205 @@ document.querySelectorAll("[data-corner]").forEach(button=>{
   button.addEventListener("click",()=>renderCornerRoutine(button.dataset.corner));
 });
 
-/* CONTRACTS: ONE PER BROWSER */
-const CONTRACT_KEY="delMangoContractSubmission";
+/* SHARED CONTRACTS */
 
-function getDeviceContract(){
-  try{return JSON.parse(localStorage.getItem(CONTRACT_KEY)||"null");}
-  catch(e){return null;}
-}
+async function loadContracts(){
+  if(contractRefreshInProgress)return;
+  contractRefreshInProgress=true;
 
-function renderContracts(){
-  const contract=getDeviceContract();
-  const form=$("contractForm");
-  const message=$("contractMessage");
-  const list=$("contractList");
+  try{
+    const response=await fetch("/api/contracts",{cache:"no-store"});
+    const data=await response.json();
 
-  if(contract){
-    form.style.display="none";
-    message.style.display="block";
-    message.innerHTML=`
-      <strong class="green">Contract already submitted on this device.</strong>
-      <div class="muted" style="margin-top:7px">This browser has already used its one submission.</div>`;
-    list.innerHTML=`
-      <div class="contract-entry">
-        <div><strong>${escapeHTML(contract.name)}</strong>
-        <span class="muted">${escapeHTML(contract.games)} games committed</span></div>
-        <span class="pill">SUBMITTED</span>
-      </div>`;
-  }else{
-    form.style.display="block";
-    message.style.display="none";
-    list.innerHTML='<div class="empty">No contract submitted from this browser yet.</div>';
+    if(!response.ok)throw new Error(data.error||"Could not load contracts");
+
+    const contracts=Array.isArray(data.contracts)?data.contracts:[];
+    $("contractCount").textContent=
+      `${contracts.length} contract${contracts.length===1?"":"s"} submitted`;
+
+    if(!contracts.length){
+      $("contractList").innerHTML='<div class="empty">No contracts submitted yet.</div>';
+    }else{
+      $("contractList").innerHTML=contracts.map(contract=>{
+        const name=contract.playerName||contract.name||contract.player_name||"Unknown player";
+        const games=contract.games??contract.gamesCommitted??"—";
+        const date=contract.submittedAt
+          ?new Date(contract.submittedAt).toLocaleString()
+          :"Date unavailable";
+
+        return `
+          <div class="contract-entry">
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <span class="muted">${escapeHTML(games)} games committed</span>
+              <div class="small-note" style="margin-top:6px">Submitted: ${escapeHTML(date)}</div>
+            </div>
+            <span class="pill">SUBMITTED</span>
+          </div>`;
+      }).join("");
+    }
+
+  }catch(error){
+    console.error("Contract loading error:",error);
+    $("contractCount").textContent="Unable to load contracts";
+    $("contractList").innerHTML=
+      '<div class="empty">Could not load shared contracts. Please try again.</div>';
+  }finally{
+    contractRefreshInProgress=false;
   }
 }
 
-$("contractForm").addEventListener("submit",event=>{
+$("contractForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  if(getDeviceContract()){
-    renderContracts();
-    alert("This browser has already submitted a contract.");
-    return;
-  }
+
+  if(contractSubmitting)return;
+
   const name=$("contractName").value.trim();
   const games=Number($("contractGames").value);
+
   if(!name||!Number.isInteger(games)||games<1||games>100){
-    alert("Enter your name and a number of games between 1 and 100.");
+    $("contractMessage").style.display="block";
+    $("contractMessage").textContent="Enter your name and a number of games between 1 and 100.";
     return;
   }
-  const contract={name,games,submittedAt:new Date().toISOString()};
+
+  contractSubmitting=true;
+  const submitButton=$("contractSubmit");
+  submitButton.disabled=true;
+  submitButton.textContent="Submitting...";
+
   try{
-    localStorage.setItem(CONTRACT_KEY,JSON.stringify(contract));
+    const response=await fetch("/api/contracts",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        name:name,
+        games:games
+      })
+    });
+
+    const data=await response.json();
+
+    if(!response.ok)throw new Error(data.error||"Contract submission failed");
+
+    $("contractMessage").style.display="block";
+    $("contractMessage").innerHTML=
+      '<strong class="green">Contract submitted successfully!</strong><div class="muted" style="margin-top:6px">Your contract is now visible to the whole club.</div>';
+
+    $("contractForm").reset();
+
+    await loadContracts();
+
   }catch(error){
-    alert("Your browser could not save the contract. Check its storage settings.");
-    return;
+    $("contractMessage").style.display="block";
+    $("contractMessage").textContent="Could not submit contract: "+error.message;
+  }finally{
+    contractSubmitting=false;
+    submitButton.disabled=false;
+    submitButton.textContent="Submit Contract";
   }
-  renderContracts();
-  alert("Contract submitted successfully!");
 });
 
-/* DATA LOADING */
+/* EA DATA LOADING */
+
+function updateStatus(message,isError=false){
+  $("status").textContent=message;
+  $("status").style.color=isError?"var(--red)":"var(--orange)";
+}
+
 async function loadClub(){
+  if(clubRefreshInProgress)return;
+  clubRefreshInProgress=true;
+
   try{
-    const response=await fetch(`/api/club/${CLUB_ID}`);
+    const response=await fetch(`/api/club/${CLUB_ID}?_=${Date.now()}`,{
+      cache:"no-store"
+    });
+
     if(!response.ok)throw new Error("Club API returned "+response.status);
-    clubData=await response.json();
-    if(clubData.error)throw new Error(clubData.error);
+
+    const newData=await response.json();
+    if(newData.error)throw new Error(newData.error);
+
+    clubData=newData;
     members=Array.isArray(clubData.members)?clubData.members:[];
+
     renderOverview();
     renderMatches();
     renderSquad();
     renderPlayers();
-    renderLineup();
-    $("status").textContent="● Connected · Del Mango CF · Live EA data";
-    $("status").style.color="var(--orange)";
+
+    // Preserve the current lineup selections during automatic updates.
+    const formation=$("formation");
+    if(formation){
+      const previousFormation=formation.value;
+      renderLineup(true);
+      formation.value=previousFormation;
+    }
+
+    // Keep an open match detail updated when the match still exists.
+    if($("matchDetail").classList.contains("active")&&activeMatchDetailId){
+      const matches=getMatches();
+      const index=matches.findIndex(m=>
+        String(m.matchId??m.matchID??m.id??"")===activeMatchDetailId
+      );
+      if(index>=0){
+        const detailIsOpen=$("matchDetail").classList.contains("active");
+        if(detailIsOpen){
+          const currentPage=document.querySelector(".page.active")?.id;
+          renderMatchDetail(index);
+          if(currentPage==="matchDetail")showPage("matchDetail","matches");
+        }
+      }
+    }
+
+    const updatedAt=new Date().toLocaleTimeString();
+    updateStatus(`● Connected · Del Mango CF · Last EA update: ${updatedAt}`);
+
   }catch(error){
-    $("status").textContent="Connection error: "+error.message;
-    $("status").style.color="var(--red)";
-    $("overviewStats").innerHTML='<div class="empty">Could not load club data. Refresh the page to try again.</div>';
+    console.error("EA refresh error:",error);
+    updateStatus("EA update failed · Will retry automatically · "+error.message,true);
+  }finally{
+    clubRefreshInProgress=false;
   }
 }
 
 /* NAVIGATION */
+
 document.querySelectorAll("nav button").forEach(button=>{
-  button.addEventListener("click",()=>showPage(button.dataset.page));
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+    if(button.dataset.page==="contracts")loadContracts();
+  });
 });
 
-$("backToMatches").addEventListener("click",()=>showPage("matches"));
+$("backToMatches").addEventListener("click",()=>{
+  activeMatchDetailId=null;
+  showPage("matches");
+});
+
 $("formation").addEventListener("change",()=>renderLineup(true));
 $("clearLineup").addEventListener("click",clearLineup);
 $("resetTactics").addEventListener("click",resetTactics);
 
+/* INITIALISE */
+
 renderTactics();
 renderCornerRoutine("normal");
-renderContracts();
+renderLineup();
+loadContracts();
 loadClub();
+
+/* AUTOMATIC UPDATES */
+
+setInterval(()=>{
+  loadClub();
+},EA_REFRESH_MS);
+
+setInterval(()=>{
+  loadContracts();
+},CONTRACT_REFRESH_MS);
+
 </script>
 </body>
 </html>
