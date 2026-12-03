@@ -70,19 +70,34 @@ def club_data(club_id):
             club_id, output="raw"
         )
 
-        matches = {}
+      matches = {}
 
-        for match_type in [
-            "leagueMatch",
-            "playoffMatch",
-            "friendlyMatch"
-        ]:
-            matches[match_type] = api.get_club_matches(
-                club_id,
-                match_type=match_type,
-                count=10,
-                output="records"
+for match_type in [
+    "leagueMatch",
+    "playoffMatch",
+    "friendlyMatch"
+]:
+    match_list = api.get_club_matches(
+        club_id,
+        match_type=match_type,
+        count=10,
+        output="records"
+    )
+
+    matches[match_type] = []
+
+    for match in match_list:
+        match_id = match.get("matchId")
+
+        try:
+            match["players"] = api.get_match_players(
+                match_id,
+                output="raw"
             )
+        except Exception:
+            match["players"] = []
+
+        matches[match_type].append(match)
 
         return jsonify({
             "info": info.get(str(club_id), {}),
