@@ -87,25 +87,28 @@ async function searchClub(){
  $("searchResults").innerHTML="Searching EA...";
  $("searchBtn").disabled=true;
  try{
-  const r=await fetch("/api/search?name="+encodeURIComponent(name));
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error||"Search failed");
-  const clubs=data.clubs||[];
+  const url="https://proclubs.ea.com/api/fc/allTimeLeaderboard/search?platform=common-gen5&clubName="+encodeURIComponent(name)+"&maxResultCount=50";
+  const r=await fetch(url);
+  if(!r.ok) throw new Error("EA returned HTTP "+r.status);
+  const clubs=await r.json();
   if(!clubs.length){
-   $("searchResults").textContent="No clubs found. Check the name and try again.";
+   $("searchResults").textContent="No clubs found.";
    return;
   }
   $("searchResults").innerHTML="";
   clubs.forEach(club=>{
-   const id=club.clubId||club.clubID||club.id||club.club_id;
-   const name=club.name||club.clubName||club.club_name||"EA Club";
+   const id=club.clubId;
+   const clubName=club.clubInfo?.name||club.clubName||"EA Club";
    const item=document.createElement("div");
    item.className="result";
-   item.textContent=name+"  ·  Club ID: "+(id||"Unavailable");
-   if(id)item.onclick=()=>loadClub(id,name);
+   item.textContent=clubName+" · Club ID: "+id;
+   if(id)item.onclick=()=>loadClub(id,clubName);
    $("searchResults").appendChild(item);
   });
- }catch(e){$("searchResults").textContent="Could not search EA right now."; $("error").textContent=e.message;}
+ }catch(e){
+  $("searchResults").textContent="EA browser connection failed.";
+  $("error").textContent=e.message;
+ }
  finally{$("searchBtn").disabled=false;}
 }
 async function loadClub(id,name){
