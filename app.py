@@ -72,6 +72,7 @@ def club_data(club_id):
         )
 
     
+       
         matches = {}
         match_players = {}
 
@@ -95,8 +96,7 @@ def club_data(club_id):
                 output="records"
             )
 
-
-              return jsonify({
+        return jsonify({
             "info": info.get(str(club_id), {}),
             "overall": overall[0] if isinstance(overall, list) and overall else {},
             "members": members.get("members", []) if isinstance(members, dict) else [],
@@ -105,6 +105,7 @@ def club_data(club_id):
             "matchPlayers": match_players,
             "platform": DEFAULT_PLATFORM
         })
+
 
     except FC27APIError as exc:
         return jsonify({
