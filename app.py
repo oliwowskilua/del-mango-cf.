@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_PLATFORM = "common-gen5"
 DEFAULT_CLUB_ID = "2450330"
+DEFAULT_CLUB_NAME = "Del Mango CF"
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
@@ -40,98 +41,12 @@ club_cache_lock = Lock()
 
 
 # --------------------------------------------------
-# HELPERS
-# --------------------------------------------------
-
-def safe_dict(data):
-    return data if isinstance(data, dict) else {}
-
-
-def find_division_fields(data):
-    """
-    Search EA response recursively for division-related fields.
-    Does not invent missing values.
-    """
-
-    found = {}
-
-    def walk(obj, path=""):
-        if isinstance(obj, dict):
-            for key, value in obj.items():
-
-                key_lower = str(key).lower()
-                current_path = f"{path}.{key}" if path else key
-
-                if "division" in key_lower:
-                    found[current_path] = value
-
-                if isinstance(value, (dict, list)):
-                    walk(value, current_path)
-
-        elif isinstance(obj, list):
-            for index, value in enumerate(obj):
-                if isinstance(value, (dict, list)):
-                    walk(value, f"{path}[{index}]")
-
-    walk(data)
-
-    return found
-
-
-def extract_club_info(info, club_id):
-    """
-    Handles different possible EA response structures.
-    """
-
-    if not isinstance(info, dict):
-        return {}
-
-    club_id = str(club_id)
-
-    if club_id in info:
-        return safe_dict(info[club_id])
-
-    if "club" in info:
-        return safe_dict(info["club"])
-
-    if "clubs" in info:
-        clubs = info["clubs"]
-
-        if isinstance(clubs, list):
-            for club in clubs:
-                if str(club.get("clubId", "")) == club_id:
-                    return club
-
-    return info
-
-
-def get_cached_response(club_id):
-    with club_cache_lock:
-        cached = club_cache.get(str(club_id))
-
-        if cached and time.time() - cached["time"] < CACHE_SECONDS:
-            return cached["data"]
-
-    return None
-
-
-def save_cache(club_id, data):
-    with club_cache_lock:
-        club_cache[str(club_id)] = {
-            "time": time.time(),
-            "data": data
-        }
-
-
-# --------------------------------------------------
-# NEON DATABASE
+# DATABASE
 # --------------------------------------------------
 
 def get_db():
     if not DATABASE_URL:
-        raise RuntimeError(
-            "DATABASE_URL environment variable is missing."
-        )
+        raise RuntimeError("DATABASE_URL environment variable is missing.")
 
     return psycopg.connect(
         DATABASE_URL,
@@ -156,6 +71,111 @@ initialise_database()
 
 
 # --------------------------------------------------
+# HELPERS
+# --------------------------------------------------
+
+def safe_dict(data):
+    return data if isinstance(data, dict) else {}
+
+
+def extract_club_info(info, club_id):
+    if not isinstance(info, dict):
+        return {}
+
+    club_id = str(club_id)
+
+    if club_id in info:
+        return safe_dict(info[club_id])
+
+    if isinstance(info.get("club"), dict):
+        return info["club"]
+
+    return info
+
+
+def find_leaderboard_club(results, club_id):
+    if not isinstance(results, list):
+        return {}
+
+    for club in results:
+        if not isinstance(club, dict):
+            continue
+
+        if str(club.get("clubId", "")) == str(club_id):
+            return club
+
+    return {}
+
+
+def get_division_data(club_id, club_name):
+    """
+    Retrieve current and best division from EA's
+    all-time leaderboard endpoint.
+    """
+
+    try:
+        results = api.search_club_by_name(
+            club_name,
+            max_result_count=50,
+            output="raw"
+        )
+
+        leaderboard_club = find_leaderboard_club(
+            results,
+            club_id
+        )
+
+        if not leaderboard_club:
+            logger.warning(
+                "Club %s not found in EA leaderboard response.",
+                club_id
+            )
+
+            return {}
+
+        current_division = leaderboard_club.get(
+            "currentDivision"
+        )
+
+        best_division = leaderboard_club.get(
+            "bestDivision"
+        )
+
+        logger.info(
+            "EA DIVISIONS: Current=%s Best=%s",
+            current_division,
+            best_division
+        )
+
+        return {
+            "currentDivision": current_division,
+            "bestDivision": best_division
+        }
+
+    except Exception:
+        logger.exception("Could not retrieve EA division information")
+        return {}
+
+
+def get_cached_response(club_id):
+    with club_cache_lock:
+        cached = club_cache.get(str(club_id))
+
+        if cached and time.time() - cached["time"] < CACHE_SECONDS:
+            return cached["data"]
+
+    return None
+
+
+def save_cache(club_id, data):
+    with club_cache_lock:
+        club_cache[str(club_id)] = {
+            "time": time.time(),
+            "data": data
+        }
+
+
+# --------------------------------------------------
 # MAIN WEBSITE
 # --------------------------------------------------
 
@@ -165,7 +185,7 @@ def index():
 
 
 # --------------------------------------------------
-# EA CLUB SEARCH
+# CLUB SEARCH
 # --------------------------------------------------
 
 @app.get("/api/search")
@@ -173,13 +193,11 @@ def search_club():
 
     name = request.args.get(
         "name",
-        "Del Mango CF"
+        DEFAULT_CLUB_NAME
     ).strip()
 
     if not name:
-        return jsonify({
-            "error": "Enter a club name."
-        }), 400
+        return jsonify({"error": "Enter a club name."}), 400
 
     try:
         clubs = api.search_club_by_name(
@@ -226,13 +244,12 @@ def club_data(club_id):
         if cached:
             response = dict(cached)
             response["cached"] = True
-
             return jsonify(response)
 
     try:
 
         # ------------------------------------------
-        # CLUB INFORMATION
+        # CLUB DETAILS
         # ------------------------------------------
 
         info = api.get_club_details(
@@ -250,7 +267,27 @@ def club_data(club_id):
         )
 
         # ------------------------------------------
-        # CURRENT MEMBER STATISTICS
+        # DIVISION INFORMATION
+        # ------------------------------------------
+
+        club_info = extract_club_info(
+            info,
+            club_id
+        )
+
+        division_data = get_division_data(
+            club_id,
+            club_info.get("name", DEFAULT_CLUB_NAME)
+        )
+
+        # Put division fields into club info too.
+        # This supports frontends reading info.currentDivision.
+
+        if division_data:
+            club_info.update(division_data)
+
+        # ------------------------------------------
+        # MEMBER STATISTICS
         # ------------------------------------------
 
         members = api.get_member_stats(
@@ -258,17 +295,13 @@ def club_data(club_id):
             output="raw"
         )
 
-        # ------------------------------------------
-        # CAREER MEMBER STATISTICS
-        # ------------------------------------------
-
         career = api.get_member_career_stats(
             club_id,
             output="raw"
         )
 
         # ------------------------------------------
-        # MATCHES
+        # MATCHES AND PLAYER DATA
         # ------------------------------------------
 
         matches = {}
@@ -292,7 +325,6 @@ def club_data(club_id):
                 )
 
             except Exception as exc:
-
                 logger.exception(
                     "Could not retrieve %s matches",
                     match_type
@@ -314,7 +346,6 @@ def club_data(club_id):
                 )
 
             except Exception as exc:
-
                 logger.exception(
                     "Could not retrieve %s match players",
                     match_type
@@ -328,13 +359,8 @@ def club_data(club_id):
                 match_errors[match_type]["players"] = str(exc)
 
         # ------------------------------------------
-        # EXTRACT CLUB INFORMATION
+        # OVERALL DATA
         # ------------------------------------------
-
-        club_info = extract_club_info(
-            info,
-            club_id
-        )
 
         overall_stats = (
             overall[0]
@@ -355,35 +381,35 @@ def club_data(club_id):
         )
 
         # ------------------------------------------
-        # DIVISION DIAGNOSTICS
+        # DIVISION FALLBACK
         # ------------------------------------------
 
-        division_fields = find_division_fields(info)
+        if not division_data and isinstance(overall_stats, dict):
+            best = overall_stats.get("bestDivision")
 
-        logger.info(
-            "EA DIVISION FIELDS for club %s: %s",
-            club_id,
-            json.dumps(
-                division_fields,
-                ensure_ascii=False,
-                default=str
-            )
-        )
+            if best is not None:
+                division_data["bestDivision"] = best
+
+                club_info["bestDivision"] = best
 
         # ------------------------------------------
-        # RESPONSE
+        # FINAL RESPONSE
         # ------------------------------------------
 
         result = {
             "info": club_info,
+
             "overall": overall_stats,
+
             "members": member_list,
             "careerMembers": career_list,
+
             "matches": matches,
             "matchPlayers": match_players,
             "matchErrors": match_errors,
 
-            "divisionDebug": division_fields,
+            "division": division_data,
+            "divisionDebug": division_data,
 
             "platform": DEFAULT_PLATFORM,
             "clubId": club_id,
@@ -395,12 +421,18 @@ def club_data(club_id):
             ).isoformat()
         }
 
+        logger.info(
+            "CLUB DATA UPDATED: %s | Division: %s | Best: %s",
+            club_id,
+            division_data.get("currentDivision"),
+            division_data.get("bestDivision")
+        )
+
         save_cache(club_id, result)
 
         return jsonify(result)
 
     except FC27APIError as exc:
-
         logger.exception("EA club data error")
 
         return jsonify({
@@ -409,7 +441,6 @@ def club_data(club_id):
         }), 502
 
     except Exception as exc:
-
         logger.exception("Unexpected club data error")
 
         return jsonify({
@@ -427,7 +458,6 @@ def get_contracts():
 
     try:
         with get_db() as db:
-
             rows = db.execute("""
                 SELECT
                     id,
@@ -465,7 +495,6 @@ def get_contracts():
         })
 
     except Exception as exc:
-
         logger.exception("Could not retrieve contracts")
 
         return jsonify({
@@ -528,7 +557,6 @@ def submit_contract():
         }), 201
 
     except Exception as exc:
-
         logger.exception("Could not save contract")
 
         return jsonify({
@@ -546,7 +574,7 @@ def health():
 
     return jsonify({
         "status": "online",
-        "club": "Del Mango CF",
+        "club": DEFAULT_CLUB_NAME,
         "clubId": DEFAULT_CLUB_ID,
         "platform": DEFAULT_PLATFORM
     })
