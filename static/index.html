@@ -21,6 +21,7 @@
   --muted:#aaa397;--border:#393125;--red:#ff6969;
   --green:#9bea54;--yellow:#f4cf67;
 }
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{padding:24px 6%;background:linear-gradient(120deg,#241b0e,#0c0c0a);border-bottom:1px solid var(--border)}
@@ -30,29 +31,36 @@ header{padding:24px 6%;background:linear-gradient(120deg,#241b0e,#0c0c0a);border
 h1{font-size:34px;margin:9px 0}
 .sub{color:var(--muted);font-size:13px}
 #status{color:var(--muted);font-size:12px;margin-top:12px}
+
 nav{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;border-bottom:1px solid var(--border);background:#100f0c}
 nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:bold}
 nav button.active{background:var(--panel2);border-color:var(--gold);color:var(--orange)}
+
 main{padding:25px 6%;max-width:1400px;margin:auto}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 h2{font-size:23px;margin:0 0 18px}
 h3{font-size:15px;margin:0 0 14px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px}
 .stat{font-size:30px;font-weight:bold;margin:8px 0;color:var(--orange)}
 .muted{color:var(--muted);font-size:12px}
 .green{color:var(--orange)}
 .section{margin:25px 0}
+
 .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:500px}
 th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--muted);font-size:11px;text-transform:uppercase}
 tr:last-child td{border-bottom:0}
+
 .result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
 .score{font-size:20px;font-weight:bold;white-space:nowrap}
 .result.match-clickable{cursor:pointer;transition:.15s}
 .result.match-clickable:hover{border-color:var(--orange);transform:translateY(-1px)}
 .result.match-clickable:focus{outline:2px solid var(--orange);outline-offset:2px}
+
 .match-detail-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .match-score-large{font-size:34px;font-weight:bold;margin:10px 0}
 .event-list{display:flex;flex-direction:column;gap:10px}
@@ -61,30 +69,182 @@ tr:last-child td{border-bottom:0}
 .event-player{font-weight:bold}
 .event-assist{color:var(--muted);font-size:12px;margin-top:3px}
 .detail-note{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px}
+
 .contribution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
 .contribution-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:17px}
 .contribution-card h3{color:var(--orange);margin-bottom:13px}
 .contribution-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
 .contribution-row:last-child{border-bottom:0}
 .contribution-count{color:var(--orange);font-weight:bold;white-space:nowrap}
-.win{color:var(--green)}.loss{color:var(--red)}.draw{color:var(--yellow)}
+
+.win{color:var(--green)}
+.loss{color:var(--red)}
+.draw{color:var(--yellow)}
 .pill{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted);font-size:11px}
+
 input,select,textarea{background:#0b0b09;color:white;border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%;font:inherit}
 input,select{width:100%}
 button.action{background:var(--orange);color:#171108;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.playergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.player{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:15px}
-.player strong{display:block;margin-bottom:7px}
+
+/* SQUAD PAGE */
+
+.squad-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.squad-heading h2{margin:0}
+
+.squad-count{
+  color:var(--orange);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.playergrid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.player{
+  position:relative;
+  min-width:0;
+  background:#f2f1ed;
+  color:#171713;
+  border:2px solid transparent;
+  border-radius:11px;
+  overflow:hidden;
+  cursor:default;
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.player:hover{
+  transform:translateY(-8px) scale(1.035);
+  border-color:var(--orange);
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.4),
+    0 0 0 2px rgba(255,184,77,.25);
+  z-index:5;
+}
+
+.player-portrait{
+  height:285px;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%,#c9c7bd 0%,transparent 65%),
+    linear-gradient(145deg,#eeede7,#d8d7d0);
+}
+
+.player-portrait:after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:65px;
+  background:linear-gradient(transparent,rgba(0,0,0,.12));
+  pointer-events:none;
+}
+
+.player-image{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  transition:transform .35s ease;
+}
+
+.player:hover .player-image{
+  transform:scale(1.07);
+}
+
+.player-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  color:#756f61;
+}
+
+.player-placeholder-mark{
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  border:2px solid #c9954580;
+  background:linear-gradient(145deg,#dedbd1,#c8c4b8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  font-weight:900;
+  color:#8d7956;
+}
+
+.player-placeholder small{
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.player-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:15px;
+  min-height:76px;
+  background:#f8f7f3;
+}
+
+.player-name{
+  font-size:14px;
+  font-weight:900;
+  overflow-wrap:anywhere;
+  color:#171713;
+}
+
+.player-position{
+  color:#79521e;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+  background:#f4e5c9;
+  border:1px solid #dfc18d;
+  border-radius:5px;
+  padding:7px 8px;
+  white-space:nowrap;
+}
+
 .empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
 footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px}
+
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
 .contract-status{padding:15px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;margin-top:15px}
 .contract-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;margin-top:10px}
 .contract-entry strong{display:block;margin-bottom:5px}
 .small-note{font-size:11px;color:var(--muted);line-height:1.5}
+
 .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#282014,#17130d 65%,#0d0d0b);border:1px solid var(--gold);border-radius:16px;padding:30px;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .hero-content{max-width:650px}
 .hero-tag{color:var(--orange);font-size:11px;font-weight:bold;letter-spacing:3px}
@@ -92,12 +252,15 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .hero p{color:#c6bca9;line-height:1.7;font-size:14px}
 .hero-logo{width:170px;height:170px;object-fit:contain;flex-shrink:0}
 .hero-line{height:3px;width:65px;background:var(--orange);margin:15px 0}
+
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
 .info-card{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:10px}
 .info-card strong{display:block;color:var(--orange);font-size:13px;margin-bottom:8px}
 .info-card span{font-size:13px;color:var(--muted);line-height:1.5}
+
 .home-heading{display:flex;align-items:center;gap:12px;margin:28px 0 14px}
 .home-heading:after{content:"";height:1px;background:var(--border);flex:1}
+
 .pitch-wrap{background:#101a13;border:1px solid var(--border);border-radius:12px;padding:14px}
 .pitch{position:relative;width:100%;max-width:760px;margin:auto;aspect-ratio:1.35/1;background:#245b35;border:3px solid #d5e4d1;overflow:hidden;border-radius:5px;touch-action:none;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 10%,transparent 10%,transparent 20%)}
 .pitch-line{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
@@ -112,6 +275,7 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .tactic-help{font-size:12px;color:var(--muted);margin:12px 0 0}
 .tactic-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .tactic-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
+
 .corner-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .corner-tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--border);padding:9px 13px;border-radius:7px;cursor:pointer}
 .corner-tabs button.active{color:var(--orange);border-color:var(--orange)}
@@ -124,13 +288,31 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 .setpiece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .setpiece{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px}
 .setpiece strong{display:block;margin-bottom:7px;color:var(--orange)}
-@media(max-width:600px){
-  h1{font-size:27px}main{padding:20px 4%}
-  .result{padding:13px}.score{font-size:17px}
+
+@media(max-width:1000px){
+  .playergrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:650px){
+  h1{font-size:27px}
+  main{padding:20px 4%}
+  .result{padding:13px}
+  .score{font-size:17px}
   .tactic-player{width:31px;height:31px}
   .contract-entry{align-items:flex-start;flex-direction:column}
-  .hero{padding:22px}.hero-logo{width:95px;height:95px}
+  .hero{padding:22px}
+  .hero-logo{width:95px;height:95px}
   .logo{width:65px;height:65px}
+  .playergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .player-portrait{height:220px}
+  .player-info{padding:11px;min-height:65px}
+  .player-name{font-size:12px}
+  .player-position{font-size:9px;padding:6px}
+}
+
+@media(max-width:360px){
+  .playergrid{grid-template-columns:1fr}
+  .player-portrait{height:270px}
 }
 </style>
 </head>
@@ -204,8 +386,13 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
 </section>
 
 <section class="page" id="squad">
-  <h2>First Team Squad</h2>
-  <div class="muted" style="margin-bottom:15px">Players registered with Del Mango CF</div>
+  <div class="squad-heading">
+    <div>
+      <h2>First Team Squad</h2>
+      <div class="muted" style="margin-top:7px">The players representing Del Mango CF</div>
+    </div>
+    <div class="squad-count" id="squadCount">12 REGISTERED PLAYERS</div>
+  </div>
   <div class="playergrid" id="squadList"></div>
 </section>
 
@@ -314,25 +501,19 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
   </div>
   <p class="small-note">Contracts are shared through the Del Mango CF server. All visitors can view submitted contracts from their own devices.</p>
 </section>
-  <section class="page" id="links">
+
+<section class="page" id="links">
   <h2>Club Links</h2>
   <div class="muted" style="margin-bottom:18px">
     Follow Del Mango CF and join our community.
   </div>
 
   <div class="info-grid">
-
     <div class="info-card">
       <strong>TIKTOK</strong>
       <span>Follow our TikTok for club content, highlights and updates.</span>
       <div style="margin-top:15px">
-        <a href="https://www.tiktok.com/@ikonzstiktok"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="action"
-           style="display:inline-block;text-decoration:none">
-          Visit TikTok ↗
-        </a>
+        <a href="https://www.tiktok.com/@ikonzstiktok" target="_blank" rel="noopener noreferrer" class="action" style="display:inline-block;text-decoration:none">Visit TikTok ↗</a>
       </div>
     </div>
 
@@ -340,16 +521,9 @@ footer{padding:25px 6%;color:var(--muted);font-size:11px;border-top:1px solid va
       <strong>DISCORD</strong>
       <span>Join the official Del Mango CF Discord community.</span>
       <div style="margin-top:15px">
-        <a href="https://discord.gg/DfrcE854mP"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="action"
-           style="display:inline-block;text-decoration:none">
-          Join Discord ↗
-        </a>
+        <a href="https://discord.gg/DfrcE854mP" target="_blank" rel="noopener noreferrer" class="action" style="display:inline-block;text-decoration:none">Join Discord ↗</a>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -370,6 +544,63 @@ let contractSubmitting = false;
 let activeMatchDetailId = null;
 
 const $ = id => document.getElementById(id);
+
+/* REGISTERED SQUAD */
+
+const REGISTERED_SQUAD = [
+  {name:"toni2010gf",position:"CAM / LWB"},
+  {name:"ll-joshy-ll",position:"ST / CDM"},
+  {name:"ErnsCapone",position:"CB"},
+  {name:"Aquazszs",position:"RWB"},
+  {name:"Ast1ks",position:"CAM"},
+  {name:"erikzhh",position:"CDM"},
+  {name:"Rinski2000",position:"LWB"},
+  {name:"serial-loan38",position:"CB"},
+  {name:"JayveyD",position:"ST"},
+  {name:"OliwerTUBE",position:"ST"},
+  {name:"Ivo_de_bre",position:"CB / CDM"},
+  {name:"jimbobtheepic12",position:"GK"}
+];
+
+/*
+  PHOTO NAMING:
+
+  static/toni2010gf.png
+  static/ll-joshy-ll.png
+  static/ernscapone.png
+  static/aquazszs.png
+  static/ast1ks.png
+  static/erikzhh.png
+  static/rinski2000.png
+  static/serial-loan38.png
+  static/jayveyd.png
+  static/oliwertube.png
+  static/ivo_de_bre.png
+  static/jimbobtheepic12.png
+
+  Supported extensions: png, jpg, jpeg, webp.
+*/
+
+const PLAYER_IMAGE_EXTENSION = "png";
+
+function playerImageFilename(name){
+  return String(name)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g,"")
+    + "." + PLAYER_IMAGE_EXTENSION;
+}
+
+function playerInitials(name){
+  const clean=String(name||"DM").trim();
+  const parts=clean.split(/[\s_-]+/).filter(Boolean);
+
+  if(parts.length>1){
+    return (parts[0][0]+parts[1][0]).toUpperCase();
+  }
+
+  return clean.slice(0,2).toUpperCase();
+}
 
 function value(obj,keys,fallback="—"){
   for(const key of keys){
@@ -592,20 +823,68 @@ function renderMatches(){
   bindMatchClicks("allMatches");
 }
 
+/* NEW SQUAD RENDERING */
+
 function renderSquad(){
-  $("squadList").innerHTML=members.length
-    ?members.map(p=>`
-      <div class="player">
-        <strong>${escapeHTML(playerName(p))}</strong>
-        <span class="muted">Preferred Position: ${escapeHTML(value(p,["position","proPosition","preferredPosition"],"Position unavailable"))}</span>
-      </div>`).join("")
-    :'<div class="empty">EA returned no squad data.</div>';
+  const list=$("squadList");
+
+  const squad=REGISTERED_SQUAD;
+
+  $("squadCount").textContent=
+    `${squad.length} REGISTERED PLAYERS`;
+
+  list.innerHTML=squad.map(p=>{
+    const filename=playerImageFilename(p.name);
+    const imagePath="/static/"+encodeURIComponent(filename);
+
+    return `
+      <article class="player">
+
+        <div class="player-portrait">
+
+          <img
+            class="player-image"
+            src="${imagePath}"
+            alt="${escapeHTML(p.name)}"
+            loading="lazy"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.style.display='flex';
+            "
+          >
+
+          <div class="player-placeholder" style="display:none">
+            <div class="player-placeholder-mark">
+              ${escapeHTML(playerInitials(p.name))}
+            </div>
+            <small>PLAYER PHOTO</small>
+          </div>
+
+        </div>
+
+        <div class="player-info">
+
+          <div class="player-name">
+            ${escapeHTML(p.name)}
+          </div>
+
+          <span class="player-position">
+            ${escapeHTML(p.position)}
+          </span>
+
+        </div>
+
+      </article>
+    `;
+  }).join("");
 }
 
 function renderPlayers(){
   renderPlayers.sortKey??="goals";
   renderPlayers.sortDirection??=-1;
+
   const columns=[["name","Player"],["games","Games"],["goals","Goals"],["assists","Assists"],["rating","Average Rating"]];
+
   const getStat=(p,key)=>{
     const fields={
       name:["playername","playerName","name","username","gamertag","userName"],
@@ -616,15 +895,18 @@ function renderPlayers(){
     };
     return value(p,fields[key],"—");
   };
+
   const sorted=[...members].sort((a,b)=>{
     const av=getStat(a,renderPlayers.sortKey),bv=getStat(b,renderPlayers.sortKey);
     const an=Number(av),bn=Number(bv);
     const comparison=!isNaN(an)&&!isNaN(bn)?an-bn:String(av).localeCompare(String(bv));
     return comparison*renderPlayers.sortDirection;
   });
+
   $("players").querySelector("thead").innerHTML="<tr>"+columns.map(([key,label])=>
     `<th onclick="renderPlayers.sortBy('${key}')" style="cursor:pointer">${label} ${renderPlayers.sortKey===key?(renderPlayers.sortDirection===1?"↑":"↓"):"↕"}</th>`
   ).join("")+"</tr>";
+
   $("playerStats").innerHTML=sorted.length
     ?sorted.map(p=>`<tr>
       <td><strong>${escapeHTML(getStat(p,"name"))}</strong></td>
@@ -653,13 +935,14 @@ const formationPositions={
 function renderLineup(keepOld=false){
   const positions=formationPositions[$("formation").value]||formationPositions["4-3-3"];
   const old=keepOld?[...document.querySelectorAll(".lineup-player")].map(s=>s.value):[];
+
   $("lineupSlots").innerHTML=positions.map((pos,i)=>`
     <div class="card">
       <div class="muted">${pos}</div>
       <select class="lineup-player" data-slot="${i}">
         <option value="">Select player</option>
-        ${members.map(p=>{
-          const name=playerName(p);
+        ${REGISTERED_SQUAD.map(p=>{
+          const name=p.name;
           return `<option value="${escapeHTML(name)}" ${old[i]===name?"selected":""}>${escapeHTML(name)}</option>`;
         }).join("")}
       </select>
@@ -671,12 +954,14 @@ function clearLineup(){
 }
 
 /* TACTICS BOARD */
+
 const DEFAULT_TACTICS=[
   {x:50,y:91},
   {x:28,y:70},{x:50,y:73},{x:72,y:70},
   {x:12,y:49},{x:32,y:48},{x:50,y:43},{x:68,y:48},{x:88,y:49},
   {x:39,y:17},{x:61,y:17}
 ];
+
 const TACTICS_KEY="delMangoTactics";
 
 function getTacticPositions(){
@@ -696,6 +981,7 @@ function saveTacticPositions(){
 function renderTactics(){
   const pitch=$("tacticsPitch");
   pitch.querySelectorAll(".tactic-player").forEach(el=>el.remove());
+
   tacticPositions.forEach((position,index)=>{
     const player=document.createElement("div");
     player.className="tactic-player";
@@ -749,6 +1035,7 @@ function resetTactics(){
 }
 
 /* CORNER ROUTINES */
+
 let currentCornerRoutine="normal";
 
 function cornerDiagram(type){
@@ -757,12 +1044,15 @@ function cornerDiagram(type){
     {n:"4",x:50,y:18},{n:"5",x:28,y:16},{n:"6",x:72,y:16},
     {n:"7",x:18,y:55},{n:"8",x:82,y:55}
   ];
+
   const short=[
     {n:"1",x:50,y:56},{n:"2",x:37,y:45},{n:"3",x:62,y:44},
     {n:"4",x:49,y:35},{n:"5",x:28,y:26},{n:"6",x:72,y:26},
     {n:"7",x:18,y:56},{n:"8",x:82,y:56}
   ];
+
   const dots=type==="normal"?normal:short;
+
   return `<div class="corner-diagram">
     <div class="corner-box"></div><div class="corner-goal"></div>
     ${dots.map(d=>`<div class="corner-dot" style="left:${d.x}%;top:${d.y}%">${d.n}</div>`).join("")}
@@ -772,10 +1062,13 @@ function cornerDiagram(type){
 
 function renderCornerRoutine(type=currentCornerRoutine){
   currentCornerRoutine=type;
+
   document.querySelectorAll("[data-corner]").forEach(button=>{
     button.classList.toggle("active",button.dataset.corner===type);
   });
+
   const isNormal=type==="normal";
+
   $("cornerRoutine").innerHTML=`
     ${cornerDiagram(type)}
     <div class="corner-explain">
@@ -932,7 +1225,6 @@ async function loadClub(){
     renderSquad();
     renderPlayers();
 
-    // Preserve the current lineup selections during automatic updates.
     const formation=$("formation");
     if(formation){
       const previousFormation=formation.value;
@@ -940,19 +1232,14 @@ async function loadClub(){
       formation.value=previousFormation;
     }
 
-    // Keep an open match detail updated when the match still exists.
     if($("matchDetail").classList.contains("active")&&activeMatchDetailId){
       const matches=getMatches();
       const index=matches.findIndex(m=>
         String(m.matchId??m.matchID??m.id??"")===activeMatchDetailId
       );
+
       if(index>=0){
-        const detailIsOpen=$("matchDetail").classList.contains("active");
-        if(detailIsOpen){
-          const currentPage=document.querySelector(".page.active")?.id;
-          renderMatchDetail(index);
-          if(currentPage==="matchDetail")showPage("matchDetail","matches");
-        }
+        renderMatchDetail(index);
       }
     }
 
@@ -990,6 +1277,7 @@ $("resetTactics").addEventListener("click",resetTactics);
 renderTactics();
 renderCornerRoutine("normal");
 renderLineup();
+renderSquad();
 loadContracts();
 loadClub();
 
